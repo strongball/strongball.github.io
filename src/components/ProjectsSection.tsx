@@ -1,0 +1,87 @@
+import { ArrowUpRight, Github } from 'lucide-react';
+import type { ProjectItem } from '../data/resume.ts';
+import { SectionHeading } from './SectionHeading.tsx';
+
+interface ProjectsSectionProps {
+  items: ProjectItem[];
+}
+
+export function ProjectsSection({ items }: ProjectsSectionProps) {
+  return (
+    <section className="py-8 print:py-4">
+      <SectionHeading id="projects" label="02" title="專案作品 Projects" />
+
+      <div className="grid gap-4 sm:grid-cols-2 print:grid-cols-2 print:gap-3">
+        {items.map((project) => (
+          <article
+            key={project.name}
+            className="break-inside-avoid flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700 print:rounded-lg print:border-zinc-300 print:bg-white print:p-3"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 print:text-sm print:text-zinc-900">
+                    {project.name}
+                  </h3>
+                  {project.period ? (
+                    <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500 print:text-zinc-500">
+                      {project.period}
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="flex items-center gap-2 print:hidden">
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.name} GitHub`}
+                      className="text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    >
+                      <Github className="h-4 w-4" />
+                    </a>
+                  ) : null}
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.name} Live`}
+                      className="text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+
+              <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 print:mt-1 print:text-xs print:text-zinc-700">
+                {project.tagline}
+              </p>
+
+              <ul className="mt-3 list-disc space-y-1 pl-4 text-xs text-zinc-700 dark:text-zinc-300 print:mt-1.5 print:space-y-0.5 print:text-zinc-800">
+                {project.highlights.map((highlight) => (
+                  <li key={highlight} className="leading-relaxed print:leading-snug">
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-1.5 print:mt-2">
+              {project.techs.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 print:border print:border-zinc-200 print:bg-transparent print:text-zinc-700"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
