@@ -68,6 +68,20 @@ _2019/2 – 2020/3（1年2個月）_
 
 ---
 
+## 專案作品
+
+### Travel Web — AI 行程規劃與多幣別記帳平台
+
+- GitHub: [github.com/strongball/travel-web](https://github.com/strongball/travel-web)
+- Live Demo: [strongball.github.io/travel-web/?demo=1](https://strongball.github.io/travel-web/?demo=1)
+- **瀏覽器端 LangGraph 狀態機與 HITL**：於前端運行 LangGraph 工作流並以 Supabase Postgres 持久化對話狀態；針對行程與待辦異動實作 Human-in-the-Loop (HITL) 中斷確認流程，確保資料變更可控。
+- **Gemini 結構化解析與模型容錯**：採用 @google/genai Structured Outputs（responseSchema）結合 Zod 型別驗證萃取多語系收據明細，實作即時金額核對與多模型自動降級（Fallback）機制。
+- **零金鑰安全架構與地圖整合**：透過 JWT 驗證的 Supabase Edge Functions 代理外部 AI API（前端零金鑰暴露），搭配 Postgres RLS 落實資料隔離，並整合 Google Maps API 規劃每日動線。
+
+`React 19` `TypeScript` `LangGraph` `Gemini API` `Supabase` `Google Maps`
+
+---
+
 ## 學歷
 
 ### 國立中山大學 — 資訊管理學系 碩士畢業

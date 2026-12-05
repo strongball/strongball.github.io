@@ -85,7 +85,19 @@ _2018/8 – 2018/12（5個月）_
 
 ---
 
-## 過往專案作品（歷史存檔）
+## 專案作品
+
+### Travel Web — AI 行程規劃與多幣別記帳平台
+
+- GitHub: [github.com/strongball/travel-web](https://github.com/strongball/travel-web)
+- Live Demo: [strongball.github.io/travel-web/?demo=1](https://strongball.github.io/travel-web/?demo=1)
+- Showcase: [strongball.github.io/travel-web/showcase/](https://strongball.github.io/travel-web/showcase/)
+- **瀏覽器端 LangGraph 狀態機與 HITL**：於前端運行 LangGraph 工作流並以 Supabase Postgres RLS Checkpointer 持久化對話狀態；支援多日行程讀取、路線衝突診斷與 Tavily 聯網搜尋，針對行程與待辦異動實作 Human-in-the-Loop (HITL) 中斷確認流程，確保資料變更可控。
+- **Gemini 結構化解析與模型容錯**：採用 `@google/genai` Structured Outputs（`responseSchema`）結合 Zod `safeParse` 型別驗證萃取多語系收據明細與翻譯，實作即時金額核對與多模型自動降級（Fallback）機制，掃描結果僅暫存瀏覽器草稿、不自動寫入資料庫。
+- **零金鑰安全架構**：透過 JWT 驗證的 Supabase Edge Functions（`gemini-proxy` / `tavily-proxy`）代理外部 AI API（前端零金鑰暴露），搭配 Postgres RLS 與私有 Storage 落實資料隔離。
+- **Google Maps 路線規劃**：整合 Maps JS、Places API (New) 與 Routes API 進行景點搜尋與每日動線規劃。
+
+`React 19` `TypeScript` `LangGraph` `Gemini API` `Supabase` `Google Maps`
 
 ### React 股市圖表
 

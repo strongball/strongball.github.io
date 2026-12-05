@@ -9,7 +9,7 @@ interface EducationSectionProps {
 export function EducationSection({ items }: EducationSectionProps) {
   return (
     <section className="py-10">
-      <SectionHeading id="education" label="03" title="學歷 Education" />
+      <SectionHeading id="education" label="04" title="學歷 Education" />
 
       <div className="grid gap-4 sm:grid-cols-2">
         {items.map((edu) => (

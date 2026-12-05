@@ -208,6 +208,65 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
             ) : null}
           </section>
 
+          {/* Projects */}
+          {data.projects.length > 0 ? (
+            <section className={compact ? 'mt-3.5' : 'mt-5'}>
+              <h2 className="border-b border-zinc-200 pb-1 text-xs font-bold uppercase tracking-wider text-zinc-800">
+                專案作品 Projects
+              </h2>
+              <div className={compact ? 'mt-2 space-y-2.5' : 'mt-3 space-y-3'}>
+                {data.projects.map((project) => (
+                  <div key={project.name} className="break-inside-avoid">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div>
+                        <span className="text-sm font-semibold text-zinc-950">{project.name}</span>
+                        {project.tagline ? (
+                          <>
+                            <span className="mx-1.5 text-zinc-400">·</span>
+                            <span className="text-xs font-medium text-zinc-700">
+                              {project.tagline}
+                            </span>
+                          </>
+                        ) : null}
+                      </div>
+                      <div className="flex items-center gap-2 font-mono text-[10.5px] text-zinc-600">
+                        {project.repoUrl ? (
+                          <a href={project.repoUrl} className="hover:underline">
+                            GitHub
+                          </a>
+                        ) : null}
+                        {project.liveUrl ? (
+                          <a href={project.liveUrl} className="hover:underline">
+                            Live Demo
+                          </a>
+                        ) : null}
+                      </div>
+                    </div>
+
+                    <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11.5px] text-zinc-700">
+                      {project.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+
+                    {project.techs.length > 0 ? (
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {project.techs.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded border border-zinc-200 px-1.5 py-0.5 font-mono text-[10px] text-zinc-600"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
           {/* Education */}
           <section className={compact ? 'mt-3.5' : 'mt-5'}>
             <h2 className="border-b border-zinc-200 pb-1 text-xs font-bold uppercase tracking-wider text-zinc-800">

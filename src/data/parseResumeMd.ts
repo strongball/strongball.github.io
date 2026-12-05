@@ -352,6 +352,58 @@ function parseEducation(content: string): EducationItem[] {
   });
 }
 
+function parseProjects(content: string): ProjectItem[] {
+  return splitSubsections(content).map(({ heading, body }) => {
+    const [name, tagline] = splitTitlePair(heading);
+    const project: ProjectItem = {
+      name,
+      tagline,
+      highlights: [],
+      techs: [],
+    };
+
+    for (const rawLine of body.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line === '---') {
+        continue;
+      }
+      if (
+        (line.startsWith('_') && line.endsWith('_')) ||
+        (line.startsWith('*') && line.endsWith('*') && !line.startsWith('**'))
+      ) {
+        project.period = stripItalic(line);
+        continue;
+      }
+      if (line.startsWith('`') && line.endsWith('`')) {
+        project.techs = parseInlineCodeTags(line);
+        continue;
+      }
+      if (line.startsWith('- ')) {
+        const contentLine = line.slice(2).trim();
+        const linkMatch = contentLine.match(
+          /^(GitHub|Live Demo|Live|Demo)\s*[：:]\s*\[[^\]]+\]\(([^)]+)\)$/i,
+        );
+        if (linkMatch) {
+          const kind = linkMatch[1].toLowerCase();
+          const url = linkMatch[2].trim();
+          if (kind === 'github') {
+            project.repoUrl = url;
+          } else {
+            project.liveUrl = url;
+          }
+          continue;
+        }
+        const bullet = parseBullet(contentLine);
+        project.highlights.push(
+          bullet.label ? `${bullet.label}：${bullet.text}` : bullet.text,
+        );
+      }
+    }
+
+    return project;
+  });
+}
+
 export function parseResumeMarkdown(markdown: string): ResumeData {
   const normalized = markdown.replace(/^\uFEFF/, '');
   const firstSectionIndex = normalized.search(/^## /m);
@@ -363,7 +415,7 @@ export function parseResumeMarkdown(markdown: string): ResumeData {
   return {
     profile: parseProfileHeader(headerBlock),
     experience: parseExperience(sections.get('工作經歷') ?? ''),
-    projects: [],
+    projects: parseProjects(sections.get('專案作品') ?? ''),
     skills: parseSkills(sections.get('專業技能') ?? ''),
     languages: parseLanguages(sections.get('語言能力') ?? ''),
     education: parseEducation(sections.get('學歷') ?? ''),

@@ -10,6 +10,7 @@ interface NavbarProps {
 const navItems = [
   { label: '經歷', href: '#experience' },
   { label: '技能', href: '#skills' },
+  { label: '專案', href: '#projects' },
   { label: '學歷', href: '#education' },
 ];
 

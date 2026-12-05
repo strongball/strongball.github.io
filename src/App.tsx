@@ -4,6 +4,7 @@ import { ExperienceSection } from './components/ExperienceSection.tsx';
 import { HeroSection } from './components/HeroSection.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { PdfPreviewPage } from './components/PdfPreviewPage.tsx';
+import { ProjectsSection } from './components/ProjectsSection.tsx';
 import { SkillsSection } from './components/SkillsSection.tsx';
 import { resumeData, resumeMarkdown } from './data/resume.ts';
 
@@ -83,6 +84,7 @@ export default function App() {
         <HeroSection profile={resumeData.profile} onOpenPdfPreview={handleOpenPdfPreview} />
         <ExperienceSection items={resumeData.experience} />
         <SkillsSection groups={resumeData.skills} languages={resumeData.languages} />
+        <ProjectsSection items={resumeData.projects} />
         <EducationSection items={resumeData.education} />
       </main>
 

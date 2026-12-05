@@ -7,11 +7,20 @@ interface ProjectsSectionProps {
 }
 
 export function ProjectsSection({ items }: ProjectsSectionProps) {
-  return (
-    <section className="py-8 print:py-4">
-      <SectionHeading id="projects" label="02" title="專案作品 Projects" />
+  if (items.length === 0) {
+    return null;
+  }
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-3">
+  const gridClass =
+    items.length === 1
+      ? 'grid gap-4 grid-cols-1 print:grid-cols-1 print:gap-3'
+      : 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-3';
+
+  return (
+    <section className="py-10 print:py-4">
+      <SectionHeading id="projects" label="03" title="專案作品 Projects" />
+
+      <div className={gridClass}>
         {items.map((project) => (
           <article
             key={project.name}
