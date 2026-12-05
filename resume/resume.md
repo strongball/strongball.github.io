@@ -3,7 +3,7 @@
 **Senior Frontend / Full-Stack Engineer (React / Node.js / AI Copilot)** · 7 年以上工作經歷  
 Email: [ms0407954@gmail.com](mailto:ms0407954@gmail.com) · GitHub: [github.com/strongball](https://github.com/strongball) · Website: [strongball.github.io](https://strongball.github.io)
 
-擁有 7 年以上前端開發經驗，專注於金融交易平台、大型專案架構重構與跨系統共用元件設計。擅長 React、TypeScript、Canvas 高效能圖表開發與 WebSocket 即時數據處理；近期並投入 Node.js 後端服務、LLM／LangChain／LangGraph 應用整合與對話式／Human-in-the-Loop (HITL) 介面開發，同時具備 Flutter 跨平台與 Next.js 全端架構經驗。
+擁有 7 年以上軟體開發經驗，深耕金融交易平台架構、AI Agent 人機協作應用與 Node.js 後端服務。主導過跨系統共用元件與可組合式業務模組架構、高負載 Canvas 圖表重構，並具備 LLM 即時串流（Streaming）與 Human-in-the-Loop (HITL) 互動設計經驗；同時負責 Node.js 策略回測與實盤執行引擎，將策略 Runner 容器化（Docker）並運行於 Kubernetes 環境，支援多策略並行執行與水平擴充，並具備 Flutter 跨平台與 Next.js 全端開發經驗。
 
 ---
 
@@ -13,33 +13,40 @@ Email: [ms0407954@gmail.com](mailto:ms0407954@gmail.com) · GitHub: [github.com/
 
 _2022/9 – 仍在職_
 
-#### 共用元件與多系統整合
+#### 共用元件與可組合式業務模組
 
-- **共用 UI 與功能模組化**：建立跨系統共用 UI 元件庫，將公司核心交易與帳號管理等功能模組化抽離並與業務系統解耦，讓不同團隊的專案能快速引入複用與平行開發。
+- **跨產品業務模組化與隨插即用**：主導規劃公司通用 UI 元件與核心業務模組（如登入／帳號、下單／交易模組），將業務邏輯與介面高度解耦並制定統一開發規範，讓官網與各產品團隊能依商業目標自由組合接入、加速平行開發。
 
-#### AI 交易助手與人機協作
+#### AI 交易助手與即時串流協作
 
-- **Tool Calling 管理與人機協作 (HITL)**：設計並管理 AI 助手的 Tool Calling 流程，針對下單等高風險操作實作對話式提問與 Human-in-the-Loop (HITL) 確認機制，並整合帳號狀態與即時行情查詢。
-- **助手與前端頁面雙向互動**：實作 AI 助手與網頁交易畫面的深度互動，透過結構化指令讓使用者以自然語言直接在圖表上套用技術分析指標、繪圖與介面操作。
+- **即時串流輸出與 Tool 進度可視化**：實作 AI 助手的即時串流輸出（Streaming），並於前端即時呈現 Tool Calling 呼叫狀態與長時工具的中間執行進度，提升互動透明度。
+- **Tool Calling 管理與人機協作 (HITL)**：設計並管理 AI 助手的 Tool Calling 流程，整合帳號狀態與即時行情查詢，針對下單等高風險操作實作對話式提問與 Human-in-the-Loop (HITL) 確認機制。
+- **助手與前端頁面雙向互動**：透過結構化指令串接網頁交易畫面，讓使用者以自然語言直接在圖表上套用技術分析指標、繪圖與介面操作。
 
-#### 高效能圖表庫
+#### 高效能 Canvas 圖表庫
 
 - **React 組合式架構重構**：將 legacy 純 JavaScript Canvas 圖表庫全面重構並遷移至 TypeScript，設計為支援 **React Component 組合式（Composable）** 寫法的 Chart API，提升開發體驗與擴充性。
-- **Canvas 多維度效能優化**：利用 Canvas 實作複雜金融圖表（含技術指標、繪圖工具），從底層渲染、狀態更新與記憶體管理等多角度持續優化，確保高頻數據下的流暢操作體驗。
+- **高負載 Canvas 渲染優化**：針對複雜金融圖表與繪圖工具進行底層渲染、狀態更新與記憶體管理優化，在同畫面疊加 3–5 組技術指標及 2,000+ 筆資料的高負載情境下，仍可維持 **50+ FPS** 的流暢互動體驗。
 
-#### 交易平台、策略回測與 APP
+#### Node.js 後端策略引擎與容器化架構
+
+- **策略回測與長時實盤執行**：以 Node.js 開發交易策略回測系統與長時間穩定運行的實盤策略執行服務（Long-running Runner），並使用 Node.js 內建測試工具（`node:test`）驗證核心邏輯正確性。
+- **Docker / Kubernetes 並行擴充**：將策略 Runner 容器化（Docker）並運行於 Kubernetes (K8s) 環境，支援多 Runner 隔離並行執行與水平擴充。
+
+#### 交易平台 Web 與跨平台 APP
 
 - **Web 交易與即時數據**：開發外匯 (Forex) 與 CFD 交易系統、保證金／損益計算引擎，並透過 WebSocket 優化高頻即時數據更新。
-- **策略回測與實盤執行**：開發交易策略回測系統與歷史數據驗證流程，並建置策略於實盤交易環境中的執行與銜接機制。
 - **Flutter 跨平台交易 APP**：三個月內完成核心交易流程，並以 CustomPainter 實作支援手勢縮放與技術指標的高效能圖表。
 
-`React` `TypeScript` `Canvas` `WebSocket` `Node.js` `LLM` `LangGraph` `AI Copilot` `Flutter` `Dart`
+`TypeScript` `React` `Node.js` `Docker` `Kubernetes` `Nx` `pnpm` `Canvas` `WebSocket` `LLM` `LangGraph` `Vitest` `Flutter`
 
 ---
 
 ### 網頁前端工程師 — 科林儀器股份有限公司
 
 _2020/4 – 2022/8（2年5個月）_
+
+#### 企業系統轉型與會員網站
 
 - **系統 Web 化與 GraphQL 整合**：採漸進式策略翻新企業內部系統，與後端協作規劃強型別 GraphQL Schema 與 API 介面並優化表單流程。
 - **視覺化與硬體整合**：以 SVG 實作互動式聽力圖，並開發 Electron 桌面工具整合讀卡機與標籤機設備。
@@ -53,6 +60,8 @@ _2020/4 – 2022/8（2年5個月）_
 
 _2019/2 – 2020/3（1年2個月）_
 
+#### 場地預約平台開發
+
 - **場地預約與金流整合**：以 Nuxt.js (SSR) 開發具 SEO 效益的小時制場地租借平台，並串接多元線上支付系統（Stripe、PayPal、ECPay）與第三方登入驗證。
 
 `Nuxt.js` `Node.js` `GraphQL` `SSR`
@@ -62,9 +71,9 @@ _2019/2 – 2020/3（1年2個月）_
 ## 專業技能
 
 - **程式語言**：TypeScript, JavaScript, Python, Dart
-- **前端與跨平台**：React, Next.js, Flutter, Canvas
-- **後端與通訊**：Node.js, GraphQL, WebSocket
-- **AI 技術與應用**：LLM, LangChain, LangGraph, PyTorch
+- **前端與工程化**：React, Next.js, Canvas, pnpm, Nx, Vitest, Flutter
+- **後端與基礎設施**：Node.js, GraphQL, WebSocket, Docker, Kubernetes (K8s)
+- **AI 技術與應用**：LLM, LangChain, LangGraph, Streaming / Tool Calling, PyTorch
 
 ---
 
