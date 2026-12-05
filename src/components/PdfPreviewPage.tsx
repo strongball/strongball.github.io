@@ -96,10 +96,10 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
       {/* A4 Sheet Preview */}
       <div className="px-3 py-6 sm:px-6 sm:py-8 print:p-0">
         <article
-          className={`mx-auto w-full max-w-[210mm] bg-white text-zinc-900 shadow-xl ring-1 ring-zinc-900/5 print:max-w-none print:shadow-none print:ring-0 ${
+          className={`mx-auto w-full max-w-[210mm] bg-white text-zinc-900 shadow-xl ring-1 ring-zinc-900/5 print:max-w-none print:p-0 print:shadow-none print:ring-0 ${
             compact
               ? 'p-[10mm_12mm] text-[12px] leading-snug'
-              : 'p-[13mm_15mm] text-[13px] leading-normal'
+              : 'p-[12mm_14mm] text-[13px] leading-normal'
           }`}
         >
           {/* Header */}
