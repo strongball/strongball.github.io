@@ -1,11 +1,11 @@
-# 王豪逸 Howie Wang — 詳細履歷原始資料
+# 王豪逸 Howie Wang — 詳細履歷原始資料（Master Source）
 
-> 此檔案為履歷的**完整原始資料來源（Master Source）**，保留所有經歷細節與歷史紀錄，供後續依不同職缺需求精簡萃取使用。
+> 此檔案為履歷的**完整原始資料來源（Master Source）**，保留所有經歷細節與歷史紀錄，供後續依不同職缺需求精簡萃取至 [`resume.md`](./resume.md) 使用。
 
-**Frontend Developer / 前端工程師** · 5–6 年工作經歷  
+**Senior Frontend / Full-Stack Engineer（React · Node.js · AI Agent）** · 5–6 年工作經歷  
 Email: [ms0407954@gmail.com](mailto:ms0407954@gmail.com) · GitHub: [github.com/strongball](https://github.com/strongball) · Website: [strongball.github.io](https://strongball.github.io)
 
-擁有 5 年以上前端開發經驗，專注於金融交易平台、大型專案架構重構與跨系統共用元件設計。擅長 React、TypeScript、Canvas / SVG 高效能圖表開發與 WebSocket 即時數據處理，近期並主導 AI 交易助手 Agent 整合與策略回測系統開發，同時具備 Flutter 跨平台與 Next.js 全端架構經驗。
+擁有 5 年以上前端開發經驗，專注於金融交易平台、大型專案架構重構與跨系統共用元件設計。擅長 React、TypeScript、Canvas / SVG 高效能圖表開發與 WebSocket 即時數據處理；近期並投入 Node.js 後端服務、LLM／LangChain 應用整合與對話式／Human-in-the-Loop (HITL) 介面開發，同時具備 Flutter 跨平台與 Next.js 全端架構經驗。
 
 ---
 
@@ -20,11 +20,10 @@ _2022/9 – 仍在職_
 - **跨系統元件重整與共用庫建置**：盤點並重整公司內部多套系統，將核心交易元件與客戶帳號管理後台模組化抽離，建置具高擴充性的通用元件庫，支援不同團隊與產品線快速整合複用。
 - **架構模組化與解耦**：針對既有大型專案進行架構重構，將核心交易邏輯與 UI 介面解耦封裝為獨立模組，支援多團隊平行開發與元件化調用。
 
-#### AI 助手與策略回測系統
+#### AI 交易助手與人機協作
 
-- **AI 交易助手 Agent 開發**：導入 AI 工具建置智慧助手 Agent，支援查詢客戶交易帳號狀態與即時市場行情資訊。
-- **自然語言圖表互動**：實作 AI 助手與前端交易畫面的互動機制，使用者可透過對話指令直接在平台圖表上套用技術分析指標與繪圖操作。
-- **回測與實盤交易整合**：建置交易策略回測系統，並打通回測驗證與實盤交易流程，讓回測策略可直接轉為實盤執行。
+- **AI 交易助手 Agent 與 HITL 介面**：串接 LLM 建置智慧助手 Agent，支援查詢客戶交易帳號狀態與即時市場行情資訊，並設計對話式與 Human-in-the-Loop (HITL) 人機協作確認流程。
+- **自然語言圖表互動**：實作 AI 助手與前端交易畫面的互動機制，透過結構化指令讓使用者以自然語言直接在平台圖表上套用技術分析指標與繪圖操作。
 
 #### 高效能圖表庫
 
@@ -32,17 +31,18 @@ _2022/9 – 仍在職_
 - **TypeScript 全面遷移**：將 legacy JavaScript 程式碼遷移至 TypeScript，建立嚴謹的型別定義，顯著降低執行期錯誤並提升程式碼可維護性。
 - **React 深度整合**：重新設計 Chart API 介面，使其與 React 生命週期順暢銜接，大幅降低團隊開發者的整合門檻。
 
-#### 交易平台 Web
+#### 交易平台 Web 與策略回測
 
 - **金融核心邏輯實作**：參與外匯 (Forex) 與 CFD 交易系統開發，實作保證金與損益計算引擎，並支援多幣別匯率換算。
 - **高頻即時數據處理**：串接 WebSocket 並優化前端狀態更新頻率，確保在極端市場波動下介面仍維持流暢操作體驗。
+- **策略回測與實盤整合**：建置交易策略回測系統與執行流程，打通歷史數據驗證與實盤交易的銜接機制。
 
 #### 交易平台 APP
 
 - **跨平台交易應用**：使用 Flutter 開發行動端交易應用程式，於三個月內完成核心交易流程上線。
 - **自定義手勢繪圖**：運用 CustomPainter 於 Flutter 環境實作高效能金融圖表，支援流暢的手勢縮放、平移及多維度即時技術指標顯示。
 
-`React` `TypeScript` `Canvas` `WebSocket` `AI Agent` `Flutter` `Dart`
+`React` `TypeScript` `Canvas` `WebSocket` `Node.js` `LLM` `AI Agent` `Flutter` `Dart`
 
 ---
 
@@ -53,7 +53,7 @@ _2020/4 – 2022/8（2年5個月）_
 #### 企業內部系統數位轉型
 
 - **系統 Web 化轉型**：採漸進式替換策略翻新既有系統，確保新舊架構穩定並行，並優化表單流程以減少冗餘輸入。
-- **資料介面優化**：規劃 GraphQL Schema 與資料格式，將零碎舊資料轉化為直覺且可複用的強型別 API 介面。
+- **資料介面優化**：與後端協作規劃強型別 GraphQL Schema 與資料格式，將零碎舊資料轉化為直覺且可複用的 API 介面。
 - **醫療視覺化介面**：使用 SVG 實作互動式聽力圖，提升臨床判讀與操作直覺性。
 - **桌面端硬體整合**：開發 Electron 桌面工具整合讀卡機與標籤機硬體設備，優化現場報到流程。
 - **會員網站全端架構設計**：採用 Next.js 負責前端頁面與後端 API 整體架構設計，涵蓋訂閱管理、訂單追蹤及醫療設備（呼吸器）數據查詢。
@@ -107,9 +107,10 @@ _2018/8 – 2018/12（5個月）_
 
 ## 專業技能
 
-- **程式語言**：JavaScript, TypeScript, Python, Dart
+- **程式語言**：TypeScript, JavaScript, Python, Dart
 - **前端與視覺化**：React, Next.js, Vue.js, Nuxt.js, Canvas, SVG, Tailwind CSS
-- **後端、AI 與跨平台**：Node.js, GraphQL, WebSocket, AI Agent, Flutter, Electron, PyTorch, ONNX
+- **後端與通訊**：Node.js, GraphQL, WebSocket
+- **AI 應用與跨平台**：LangChain, AI Agent, Human-in-the-Loop (HITL), Flutter, Electron, PyTorch, ONNX
 
 ---
 
