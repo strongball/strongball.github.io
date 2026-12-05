@@ -1,9 +1,9 @@
 # 王豪逸 Howie Wang
 
-**Senior Frontend / Full-Stack Engineer (React / Node.js / AI Agent)** · 5–6 年工作經歷  
+**Senior Frontend / Full-Stack Engineer (React / Node.js / AI Copilot)** · 7 年以上工作經歷  
 Email: [ms0407954@gmail.com](mailto:ms0407954@gmail.com) · GitHub: [github.com/strongball](https://github.com/strongball) · Website: [strongball.github.io](https://strongball.github.io)
 
-擁有 5 年以上前端開發經驗，專注於金融交易平台、大型專案架構重構與跨系統共用元件設計。擅長 React、TypeScript、Canvas 高效能圖表開發與 WebSocket 即時數據處理；近期並投入 Node.js 後端服務、LLM／LangChain 應用整合與對話式／Human-in-the-Loop (HITL) 介面開發，同時具備 Flutter 跨平台與 Next.js 全端架構經驗。
+擁有 7 年以上前端開發經驗，專注於金融交易平台、大型專案架構重構與跨系統共用元件設計。擅長 React、TypeScript、Canvas 高效能圖表開發與 WebSocket 即時數據處理；近期並投入 Node.js 後端服務、LLM／LangChain／LangGraph 應用整合與對話式／Human-in-the-Loop (HITL) 介面開發，同時具備 Flutter 跨平台與 Next.js 全端架構經驗。
 
 ---
 
@@ -15,26 +15,25 @@ _2022/9 – 仍在職_
 
 #### 共用元件與多系統整合
 
-- **跨系統元件重整與共用庫建置**：重整公司內部多套系統，將核心交易元件與客戶帳號管理後台模組化抽離，建置具高擴充性的通用元件庫供多團隊複用。
-- **架構模組化與解耦**：重構既有大型專案，將核心交易邏輯與 UI 解耦封裝為獨立模組，支援多團隊平行開發。
+- **共用 UI 與功能模組化**：建立跨系統共用 UI 元件庫，將公司核心交易與帳號管理等功能模組化抽離並與業務系統解耦，讓不同團隊的專案能快速引入複用與平行開發。
 
 #### AI 交易助手與人機協作
 
-- **AI 交易助手 Agent 與 HITL 介面**：串接 LLM 建置智慧助手 Agent，支援查詢客戶交易帳號狀態與即時市場行情，並設計對話式與 Human-in-the-Loop (HITL) 人機協作確認流程。
-- **自然語言圖表互動**：實作 AI 助手與前端交易畫面互動，透過結構化指令讓使用者以自然語言直接在圖表上套用技術分析指標與繪圖操作。
+- **Tool Calling 管理與人機協作 (HITL)**：設計並管理 AI 助手的 Tool Calling 流程，針對下單等高風險操作實作對話式提問與 Human-in-the-Loop (HITL) 確認機制，並整合帳號狀態與即時行情查詢。
+- **助手與前端頁面雙向互動**：實作 AI 助手與網頁交易畫面的深度互動，透過結構化指令讓使用者以自然語言直接在圖表上套用技術分析指標、繪圖與介面操作。
 
 #### 高效能圖表庫
 
-- **Canvas 底層渲染優化**：利用 Canvas 實作複雜金融圖表（含技術指標、繪圖工具），將渲染效率提升 200% 以上。
-- **TypeScript 與 React 整合**：將 legacy JavaScript 全面遷移至 TypeScript，並重新設計與 React 生命週期銜接的 Chart API。
+- **React 組合式架構重構**：將 legacy 純 JavaScript Canvas 圖表庫全面重構並遷移至 TypeScript，設計為支援 **React Component 組合式（Composable）** 寫法的 Chart API，提升開發體驗與擴充性。
+- **Canvas 多維度效能優化**：利用 Canvas 實作複雜金融圖表（含技術指標、繪圖工具），從底層渲染、狀態更新與記憶體管理等多角度持續優化，確保高頻數據下的流暢操作體驗。
 
 #### 交易平台、策略回測與 APP
 
 - **Web 交易與即時數據**：開發外匯 (Forex) 與 CFD 交易系統、保證金／損益計算引擎，並透過 WebSocket 優化高頻即時數據更新。
-- **策略回測系統整合**：建置交易策略回測系統與驗證流程，打通回測數據與實盤交易的銜接機制。
+- **策略回測與實盤執行**：開發交易策略回測系統與歷史數據驗證流程，並建置策略於實盤交易環境中的執行與銜接機制。
 - **Flutter 跨平台交易 APP**：三個月內完成核心交易流程，並以 CustomPainter 實作支援手勢縮放與技術指標的高效能圖表。
 
-`React` `TypeScript` `Canvas` `WebSocket` `Node.js` `LLM` `AI Agent` `Flutter` `Dart`
+`React` `TypeScript` `Canvas` `WebSocket` `Node.js` `LLM` `LangGraph` `AI Copilot` `Flutter` `Dart`
 
 ---
 
@@ -54,25 +53,18 @@ _2020/4 – 2022/8（2年5個月）_
 
 _2019/2 – 2020/3（1年2個月）_
 
-- **場地預約平台**：以 Nuxt.js 開發具 SEO 效益的小時制租借系統，並整合 Google Maps 地圖搜尋。
-- **第三方金流與登入**：串接 Stripe、PayPal、ECPay 支付系統與 Google / Facebook 第三方登入。
+- **場地預約與金流整合**：以 Nuxt.js (SSR) 開發具 SEO 效益的小時制場地租借平台，並串接多元線上支付系統（Stripe、PayPal、ECPay）與第三方登入驗證。
 
-`Vue.js` `Nuxt.js` `Node.js` `GraphQL` `SSR` `Google Maps`
+`Nuxt.js` `Node.js` `GraphQL` `SSR`
 
 ---
 
 ## 專業技能
 
 - **程式語言**：TypeScript, JavaScript, Python, Dart
-- **前端與視覺化**：React, Next.js, Vue.js, Nuxt.js, Canvas
+- **前端與跨平台**：React, Next.js, Flutter, Canvas
 - **後端與通訊**：Node.js, GraphQL, WebSocket
-- **AI 應用與跨平台**：LangChain, AI Agent, Human-in-the-Loop (HITL), Flutter, Electron, PyTorch
-
----
-
-## 語言能力
-
-- **英文**：聽 / 精通 · 說 / 中等 · 讀 / 精通 · 寫 / 中等
+- **AI 技術與應用**：LLM, LangChain, LangGraph, PyTorch
 
 ---
 
@@ -82,7 +74,7 @@ _2019/2 – 2020/3（1年2個月）_
 
 _2017/9 – 2018/8_
 
-- 具備 PyTorch 與深度學習網路實作經驗；畢業後短暫擔任研究助理（2018/8 – 2018/12），協助自然語言處理與影像辨識問答系統實驗。
+- 具備 PyTorch 與深度學習網路實作經驗。
 
 ### 國立中山大學 — 資訊管理學系 大學畢業
 

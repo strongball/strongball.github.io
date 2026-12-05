@@ -35,14 +35,14 @@ function ContactIcon({ type }: { type: ContactLink['type'] }) {
 const highlights = [
   {
     icon: Zap,
-    label: 'Canvas 圖表渲染',
-    value: '200%+ 效能提升',
+    label: 'Canvas 圖表庫',
+    value: 'React 組合式重構',
     accent: 'text-amber-600 dark:text-amber-400 bg-amber-500/10',
   },
   {
     icon: Bot,
     label: 'AI 交易助手',
-    value: 'Agent 與回測整合',
+    value: 'Copilot · HITL 協作',
     accent: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
   },
   {
