@@ -71,15 +71,7 @@ async function main() {
       preferCSSPageSize: true,
     });
 
-    await page.getByLabel('精簡排版').check();
-    await page.pdf({
-      path: path.join(distDir, 'resume-compact.pdf'),
-      format: 'A4',
-      printBackground: true,
-      preferCSSPageSize: true,
-    });
-
-    console.log('Generated dist/resume.pdf and dist/resume-compact.pdf');
+    console.log('Generated dist/resume.pdf');
   } finally {
     await browser.close();
     server.close();
