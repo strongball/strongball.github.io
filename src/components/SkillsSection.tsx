@@ -1,34 +1,79 @@
-import type { SkillGroup } from '../data/resume.ts';
+import { Code2, Cpu, Languages, Layout } from 'lucide-react';
+import type { LanguageItem, SkillGroup } from '../data/resume.ts';
 import { SectionHeading } from './SectionHeading.tsx';
 
 interface SkillsSectionProps {
   groups: SkillGroup[];
+  languages: LanguageItem[];
 }
 
-export function SkillsSection({ groups }: SkillsSectionProps) {
-  return (
-    <section className="py-8 print:py-4">
-      <SectionHeading id="skills" label="03" title="專業技能 Skills" />
+function getCategoryIcon(index: number) {
+  switch (index) {
+    case 0:
+      return Code2;
+    case 1:
+      return Layout;
+    default:
+      return Cpu;
+  }
+}
 
-      <div className="grid gap-6 sm:grid-cols-3 print:grid-cols-3 print:gap-4">
-        {groups.map((group) => (
-          <div key={group.category} className="break-inside-avoid">
-            <h3 className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 print:mb-1.5 print:text-zinc-700">
-              {group.category}
-            </h3>
-            <div className="flex flex-wrap gap-1.5">
-              {group.items.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 print:border-zinc-300 print:bg-transparent print:px-1.5 print:py-0.5 print:text-[11px] print:text-zinc-800"
-                >
-                  {skill}
+export function SkillsSection({ groups, languages }: SkillsSectionProps) {
+  return (
+    <section className="py-10">
+      <SectionHeading id="skills" label="02" title="專業技能與語言 Skills & Languages" />
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        {groups.map((group, idx) => {
+          const Icon = getCategoryIcon(idx);
+          return (
+            <div
+              key={group.category}
+              className="rounded-2xl border border-zinc-200/80 bg-white/85 p-5 shadow-xs backdrop-blur-sm transition-all hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900/65 dark:hover:border-zinc-700"
+            >
+              <div className="mb-3 flex items-center gap-2">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-400">
+                  <Icon className="h-3.5 w-3.5" />
                 </span>
-              ))}
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                  {group.category}
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {group.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-lg border border-zinc-200 bg-zinc-50/80 px-2.5 py-1 font-mono text-xs text-zinc-800 transition-colors hover:border-indigo-500/40 hover:bg-indigo-500/5 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-200 dark:hover:border-indigo-400/40"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
+
+      {languages.length > 0 ? (
+        <div className="mt-4 rounded-2xl border border-zinc-200/80 bg-white/85 px-5 py-4 shadow-xs backdrop-blur-sm dark:border-zinc-800/80 dark:bg-zinc-900/65">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-700 dark:text-zinc-300">
+            <span className="inline-flex items-center gap-2 font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300">
+              <Languages className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
+              語言能力
+            </span>
+            {languages.map((lang) => (
+              <span key={lang.text} className="text-sm">
+                {lang.label ? (
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    {lang.label}：
+                  </strong>
+                ) : null}
+                {lang.text}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

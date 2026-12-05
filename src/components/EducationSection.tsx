@@ -1,3 +1,4 @@
+import { GraduationCap } from 'lucide-react';
 import type { EducationItem } from '../data/resume.ts';
 import { SectionHeading } from './SectionHeading.tsx';
 
@@ -7,31 +8,36 @@ interface EducationSectionProps {
 
 export function EducationSection({ items }: EducationSectionProps) {
   return (
-    <section className="py-8 print:py-4">
-      <SectionHeading id="education" label="04" title="學歷 Education" />
+    <section className="py-10">
+      <SectionHeading id="education" label="03" title="學歷 Education" />
 
-      <div className="space-y-4 print:space-y-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         {items.map((edu) => (
           <div
             key={`${edu.school}-${edu.period}`}
-            className="break-inside-avoid flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
+            className="rounded-2xl border border-zinc-200/80 bg-white/85 p-5 shadow-xs backdrop-blur-sm transition-all hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900/65 dark:hover:border-zinc-700"
           >
-            <div>
-              <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 print:text-sm print:text-zinc-900">
-                {edu.school}
-              </h3>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 print:text-xs print:text-zinc-700">
-                {edu.degree}
-              </p>
-              {edu.details ? (
-                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 print:text-zinc-600">
-                  {edu.details}
-                </p>
-              ) : null}
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-400">
+                  <GraduationCap className="h-4 w-4" />
+                </span>
+                <div>
+                  <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                    {edu.school}
+                  </h3>
+                  <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">{edu.degree}</p>
+                  {edu.details ? (
+                    <p className="mt-2 rounded-lg bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-600 dark:bg-zinc-950/60 dark:text-zinc-300">
+                      {edu.details}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+              <span className="shrink-0 rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                {edu.period}
+              </span>
             </div>
-            <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400 print:text-zinc-600">
-              {edu.period}
-            </span>
           </div>
         ))}
       </div>

@@ -11,7 +11,7 @@ export function ProjectsSection({ items }: ProjectsSectionProps) {
     <section className="py-8 print:py-4">
       <SectionHeading id="projects" label="02" title="專案作品 Projects" />
 
-      <div className="grid gap-4 sm:grid-cols-2 print:grid-cols-2 print:gap-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-3">
         {items.map((project) => (
           <article
             key={project.name}
@@ -56,11 +56,11 @@ export function ProjectsSection({ items }: ProjectsSectionProps) {
                 </div>
               </div>
 
-              <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 print:mt-1 print:text-xs print:text-zinc-700">
+              <p className="mt-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 print:mt-1 print:text-[11px] print:text-zinc-700">
                 {project.tagline}
               </p>
 
-              <ul className="mt-3 list-disc space-y-1 pl-4 text-xs text-zinc-700 dark:text-zinc-300 print:mt-1.5 print:space-y-0.5 print:text-zinc-800">
+              <ul className="mt-3 list-disc space-y-1 pl-4 text-xs text-zinc-700 dark:text-zinc-300 print:mt-1.5 print:space-y-0.5 print:text-[11px] print:text-zinc-800">
                 {project.highlights.map((highlight) => (
                   <li key={highlight} className="leading-relaxed print:leading-snug">
                     {highlight}
@@ -69,15 +69,28 @@ export function ProjectsSection({ items }: ProjectsSectionProps) {
               </ul>
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-1.5 print:mt-2">
-              {project.techs.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 print:border print:border-zinc-200 print:bg-transparent print:text-zinc-700"
+            <div className="mt-4 space-y-2 print:mt-2">
+              <div className="flex flex-wrap gap-1.5">
+                {project.techs.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 print:border print:border-zinc-200 print:bg-transparent print:text-zinc-700"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              {project.repoUrl ? (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 print:text-zinc-600"
                 >
-                  {tech}
-                </span>
-              ))}
+                  <span className="truncate">{project.repoUrl.replace('https://', '')}</span>
+                  <ArrowUpRight className="h-3 w-3 shrink-0 print:hidden" />
+                </a>
+              ) : null}
             </div>
           </article>
         ))}
