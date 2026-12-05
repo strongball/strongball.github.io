@@ -1,6 +1,6 @@
 # 王豪逸 Howie Wang
 
-**Senior Frontend / Full-Stack Engineer（React · Node.js · AI Agent）** · 5–6 年工作經歷  
+**Senior Frontend / Full-Stack Engineer (React / Node.js / AI Agent)** · 5–6 年工作經歷  
 Email: [ms0407954@gmail.com](mailto:ms0407954@gmail.com) · GitHub: [github.com/strongball](https://github.com/strongball) · Website: [strongball.github.io](https://strongball.github.io)
 
 擁有 5 年以上前端開發經驗，專注於金融交易平台、大型專案架構重構與跨系統共用元件設計。擅長 React、TypeScript、Canvas 高效能圖表開發與 WebSocket 即時數據處理；近期並投入 Node.js 後端服務、LLM／LangChain 應用整合與對話式／Human-in-the-Loop (HITL) 介面開發，同時具備 Flutter 跨平台與 Next.js 全端架構經驗。
@@ -9,7 +9,7 @@ Email: [ms0407954@gmail.com](mailto:ms0407954@gmail.com) · GitHub: [github.com/
 
 ## 工作經歷
 
-### Frontend Developer — Zerologix 零輯台灣科技股份有限公司
+### Software Developer — Zerologix 零輯台灣科技股份有限公司
 
 _2022/9 – 仍在職_
 
