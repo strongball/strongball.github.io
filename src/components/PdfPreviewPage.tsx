@@ -15,6 +15,9 @@ function handlePrint() {
 export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProps) {
   const [compact, setCompact] = useState(false);
 
+  const pdfHref = `${import.meta.env.BASE_URL}${compact ? 'resume-compact.pdf' : 'resume.pdf'}`;
+  const pdfFilename = compact ? 'Howie_Wang_Resume_Compact.pdf' : 'Howie_Wang_Resume.pdf';
+
   const handleDownloadMarkdown = () => {
     const blob = new Blob([rawMarkdown], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -44,7 +47,7 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
                 A4 PDF 預覽與匯出
               </p>
               <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                資料同步自 resume/resume.md · 建議於列印視窗選擇「另存為 PDF」並關閉頁首頁尾
+                資料同步自 resume/resume.md · 支援一鍵下載 A4 PDF 或瀏覽器列印
               </p>
             </div>
           </div>
@@ -72,11 +75,20 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
               <Printer className="h-3.5 w-3.5" />
-              <span>匯出 PDF</span>
+              <span>列印</span>
             </button>
+
+            <a
+              href={pdfHref}
+              download={pdfFilename}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            >
+              <FileDown className="h-3.5 w-3.5" />
+              <span>下載 PDF</span>
+            </a>
           </div>
         </div>
       </header>

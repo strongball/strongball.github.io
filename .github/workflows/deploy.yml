@@ -38,6 +38,12 @@ jobs:
           pnpm lint
           pnpm build
 
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install chromium --with-deps
+
+      - name: Generate Resume PDFs
+        run: pnpm pdf
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
