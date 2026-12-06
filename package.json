@@ -12,12 +12,14 @@
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "check": "oxlint && oxfmt --check && tsc -b"
+    "test": "node --test scripts/parseResumeMd.test.ts",
+    "check": "oxlint && oxfmt --check && tsc -b && pnpm test"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",

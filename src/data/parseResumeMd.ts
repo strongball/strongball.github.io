@@ -1,3 +1,5 @@
+import { parse as parseYaml } from 'yaml';
+
 export interface ContactLink {
   label: string;
   value: string;
@@ -69,6 +71,54 @@ export interface ResumeData {
   education: EducationItem[];
 }
 
+type SectionKey = 'experience' | 'projects' | 'skills' | 'languages' | 'education';
+
+const VALID_CONTACT_TYPES = new Set<ContactLink['type']>([
+  'email',
+  'github',
+  'linkedin',
+  'website',
+]);
+
+const SECTION_HEADING_ALIASES: Record<string, SectionKey> = {
+  工作經歷: 'experience',
+  experience: 'experience',
+  'work experience': 'experience',
+  專案作品: 'projects',
+  projects: 'projects',
+  專業技能: 'skills',
+  skills: 'skills',
+  語言能力: 'languages',
+  languages: 'languages',
+  學歷: 'education',
+  education: 'education',
+};
+
+const VALID_SECTION_KEYS = new Set<SectionKey>([
+  'experience',
+  'projects',
+  'skills',
+  'languages',
+  'education',
+]);
+
+interface FrontmatterContact {
+  label?: unknown;
+  value?: unknown;
+  href?: unknown;
+  type?: unknown;
+}
+
+interface ResumeFrontmatter {
+  name?: unknown;
+  englishName?: unknown;
+  title?: unknown;
+  location?: unknown;
+  experienceYears?: unknown;
+  summary?: unknown;
+  contacts?: unknown;
+}
+
 function parseBullet(raw: string): HighlightBullet {
   const match = raw.match(/^\*\*(.+?)\*\*[：:]\s*(.+)$/);
   if (match) {
@@ -100,6 +150,10 @@ function stripItalic(line: string): string {
   return trimmed;
 }
 
+function isHtmlComment(line: string): boolean {
+  return line.startsWith('<!--') && line.endsWith('-->');
+}
+
 function inferContactType(label: string, href: string): ContactLink['type'] {
   const lower = `${label} ${href}`.toLowerCase();
   if (lower.includes('mailto:') || lower.includes('email')) {
@@ -114,95 +168,123 @@ function inferContactType(label: string, href: string): ContactLink['type'] {
   return 'website';
 }
 
-function parseProfileHeader(headerBlock: string): ResumeData['profile'] {
-  const lines = headerBlock
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter((l) => l && l !== '---');
+function asNonEmptyString(value: unknown): string | undefined {
+  if (typeof value !== 'string') {
+    return undefined;
+  }
+  const trimmed = value.trim();
+  return trimmed ? trimmed : undefined;
+}
 
-  let name = '';
-  let englishName = '';
-  let title = '';
-  let location: string | undefined;
-  let experienceYears: string | undefined;
-  const contacts: ContactLink[] = [];
-  const summaryLines: string[] = [];
+function extractFrontmatter(markdown: string): {
+  frontmatter: ResumeFrontmatter;
+  content: string;
+} {
+  const normalized = markdown.replace(/^\uFEFF/, '');
+  const match = normalized.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) {
+    throw new Error('Resume markdown must start with a YAML frontmatter block (`--- ... ---`).');
+  }
 
-  for (const line of lines) {
-    if (line.startsWith('# ')) {
-      const full = line.slice(2).trim();
-      const match = full.match(/^(\S+)\s+(.+)$/);
-      if (match) {
-        name = match[1].trim();
-        englishName = match[2].trim();
-      } else {
-        name = full;
-      }
-      continue;
-    }
-
-    if (line.startsWith('**') && line.includes('·')) {
-      const parts = line.split('·').map((p) => p.replace(/\*\*/g, '').trim());
-      title = parts[0] ?? '';
-      if (parts.length === 2) {
-        if (parts[1].includes('年')) {
-          experienceYears = parts[1];
-        } else {
-          location = parts[1];
-        }
-      } else if (parts.length >= 3) {
-        location = parts[1];
-        experienceYears = parts[2];
-      }
-      continue;
-    }
-
-    if (line.includes('[') && line.includes('](')) {
-      const linkMatches = [...line.matchAll(/([A-Za-z]+):\s*\[([^\]]+)\]\(([^)]+)\)/g)];
-      for (const m of linkMatches) {
-        contacts.push({
-          label: m[1].trim(),
-          value: m[2].trim(),
-          href: m[3].trim(),
-          type: inferContactType(m[1], m[3]),
-        });
-      }
-      continue;
-    }
-
-    summaryLines.push(line);
+  const parsed = parseYaml(match[1]);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('YAML frontmatter must be a key-value object.');
   }
 
   return {
-    name,
-    englishName,
-    title,
-    location,
-    experienceYears,
-    summary: summaryLines.join(' '),
-    contacts,
+    frontmatter: parsed as ResumeFrontmatter,
+    content: match[2],
   };
 }
 
-function splitSections(body: string): Map<string, string> {
-  const sections = new Map<string, string>();
+function parseContacts(rawContacts: unknown): ContactLink[] {
+  if (!Array.isArray(rawContacts)) {
+    return [];
+  }
+
+  const contacts: ContactLink[] = [];
+  for (const entry of rawContacts) {
+    if (!entry || typeof entry !== 'object') {
+      continue;
+    }
+    const item = entry as FrontmatterContact;
+    const label = asNonEmptyString(item.label) ?? '';
+    const value = asNonEmptyString(item.value) ?? '';
+    const href = asNonEmptyString(item.href) ?? '';
+    const rawType = asNonEmptyString(item.type);
+    const type =
+      rawType && VALID_CONTACT_TYPES.has(rawType as ContactLink['type'])
+        ? (rawType as ContactLink['type'])
+        : inferContactType(label, href);
+
+    contacts.push({ label, value, href, type });
+  }
+  return contacts;
+}
+
+function parseProfile(frontmatter: ResumeFrontmatter, introBlock: string): ResumeData['profile'] {
+  const summaryFromIntro = introBlock
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && l !== '---' && !l.startsWith('# ') && !isHtmlComment(l))
+    .join(' ');
+
+  return {
+    name: asNonEmptyString(frontmatter.name) ?? '',
+    englishName: asNonEmptyString(frontmatter.englishName) ?? '',
+    title: asNonEmptyString(frontmatter.title) ?? '',
+    location: asNonEmptyString(frontmatter.location),
+    experienceYears: asNonEmptyString(frontmatter.experienceYears),
+    summary: asNonEmptyString(frontmatter.summary) ?? summaryFromIntro,
+    contacts: parseContacts(frontmatter.contacts),
+  };
+}
+
+function resolveSectionKey(heading: string, pendingAnchor?: SectionKey): SectionKey | undefined {
+  if (pendingAnchor) {
+    return pendingAnchor;
+  }
+  const normalized = heading.trim().toLowerCase();
+  return SECTION_HEADING_ALIASES[heading.trim()] ?? SECTION_HEADING_ALIASES[normalized];
+}
+
+function splitSections(body: string): Map<SectionKey, string> {
+  const sections = new Map<SectionKey, string>();
   const lines = body.split(/\r?\n/);
-  let currentTitle = '';
+  let currentKey: SectionKey | undefined;
+  let pendingAnchor: SectionKey | undefined;
   let buffer: string[] = [];
 
-  for (const line of lines) {
-    if (line.startsWith('## ')) {
-      if (currentTitle) {
-        sections.set(currentTitle, buffer.join('\n').trim());
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    const anchorMatch = trimmed.match(/^<!--\s*section:\s*([a-zA-Z_-]+)\s*-->$/);
+    if (anchorMatch) {
+      const candidate = anchorMatch[1].toLowerCase() as SectionKey;
+      if (!VALID_SECTION_KEYS.has(candidate)) {
+        throw new Error(`Unknown section anchor: "${anchorMatch[1]}"`);
       }
-      currentTitle = line.slice(3).trim();
+      pendingAnchor = candidate;
+      continue;
+    }
+
+    if (rawLine.startsWith('## ')) {
+      if (currentKey) {
+        sections.set(currentKey, buffer.join('\n').trim());
+      }
+      const heading = rawLine.slice(3).trim();
+      currentKey = resolveSectionKey(heading, pendingAnchor);
+      pendingAnchor = undefined;
       buffer = [];
-    } else if (currentTitle) {
-      buffer.push(line);
+      continue;
+    }
+
+    if (currentKey) {
+      buffer.push(rawLine);
     }
   }
-  if (currentTitle) {
-    sections.set(currentTitle, buffer.join('\n').trim());
+
+  if (currentKey) {
+    sections.set(currentKey, buffer.join('\n').trim());
   }
   return sections;
 }
@@ -250,7 +332,7 @@ function parseExperience(content: string): ExperienceItem[] {
     let currentGroup: ExperienceGroup | null = null;
     for (const rawLine of body.split(/\r?\n/)) {
       const line = rawLine.trim();
-      if (!line || line === '---') {
+      if (!line || line === '---' || isHtmlComment(line)) {
         continue;
       }
       if (
@@ -295,7 +377,7 @@ function parseSkills(content: string): SkillGroup[] {
   const groups: SkillGroup[] = [];
   for (const rawLine of content.split(/\r?\n/)) {
     const line = rawLine.trim();
-    if (!line || line === '---') {
+    if (!line || line === '---' || isHtmlComment(line)) {
       continue;
     }
     if (line.startsWith('- ')) {
@@ -315,6 +397,9 @@ function parseLanguages(content: string): LanguageItem[] {
   const items: LanguageItem[] = [];
   for (const rawLine of content.split(/\r?\n/)) {
     const line = rawLine.trim();
+    if (!line || isHtmlComment(line)) {
+      continue;
+    }
     if (line.startsWith('- ')) {
       items.push(parseBullet(line.slice(2)));
     }
@@ -333,7 +418,7 @@ function parseEducation(content: string): EducationItem[] {
     const details: string[] = [];
     for (const rawLine of body.split(/\r?\n/)) {
       const line = rawLine.trim();
-      if (!line || line === '---') {
+      if (!line || line === '---' || isHtmlComment(line)) {
         continue;
       }
       if (
@@ -364,7 +449,7 @@ function parseProjects(content: string): ProjectItem[] {
 
     for (const rawLine of body.split(/\r?\n/)) {
       const line = rawLine.trim();
-      if (!line || line === '---') {
+      if (!line || line === '---' || isHtmlComment(line)) {
         continue;
       }
       if (
@@ -381,7 +466,7 @@ function parseProjects(content: string): ProjectItem[] {
       if (line.startsWith('- ')) {
         const contentLine = line.slice(2).trim();
         const linkMatch = contentLine.match(
-          /^(GitHub|Live Demo|Live|Demo)\s*[：:]\s*\[[^\]]+\]\(([^)]+)\)$/i,
+          /^(GitHub|Live Demo|Live|Demo)\s*[：:]\s*\[[^\]]+\]\(([^)]+)\)$/i
         );
         if (linkMatch) {
           const kind = linkMatch[1].toLowerCase();
@@ -394,9 +479,7 @@ function parseProjects(content: string): ProjectItem[] {
           continue;
         }
         const bullet = parseBullet(contentLine);
-        project.highlights.push(
-          bullet.label ? `${bullet.label}：${bullet.text}` : bullet.text,
-        );
+        project.highlights.push(bullet.label ? `${bullet.label}：${bullet.text}` : bullet.text);
       }
     }
 
@@ -404,20 +487,99 @@ function parseProjects(content: string): ProjectItem[] {
   });
 }
 
+export function validateResumeData(data: ResumeData): string[] {
+  const errors: string[] = [];
+
+  if (!data.profile.name) {
+    errors.push('profile.name is required in YAML frontmatter.');
+  }
+  if (!data.profile.title) {
+    errors.push('profile.title is required in YAML frontmatter.');
+  }
+  if (!data.profile.summary) {
+    errors.push('profile.summary is required (either in frontmatter or intro paragraph).');
+  }
+  if (data.profile.contacts.length === 0) {
+    errors.push('profile.contacts must contain at least one contact.');
+  } else {
+    data.profile.contacts.forEach((contact, index) => {
+      if (!contact.label || !contact.value || !contact.href) {
+        errors.push(`profile.contacts[${index}] must include label, value, and href.`);
+      }
+    });
+  }
+
+  if (data.experience.length === 0) {
+    errors.push('experience section must contain at least one item.');
+  } else {
+    data.experience.forEach((item, index) => {
+      if (!item.role || !item.company) {
+        errors.push(`experience[${index}] must include role and company ("### Role — Company").`);
+      }
+      if (!item.period) {
+        errors.push(`experience[${index}] ("${item.role}") is missing italic _period_.`);
+      }
+      const bulletCount = item.groups.reduce((sum, g) => sum + g.bullets.length, 0);
+      if (bulletCount === 0) {
+        errors.push(`experience[${index}] ("${item.role}") must have at least one bullet.`);
+      }
+    });
+  }
+
+  if (data.skills.length === 0) {
+    errors.push('skills section must contain at least one skill group.');
+  } else {
+    data.skills.forEach((group, index) => {
+      if (!group.category || group.items.length === 0) {
+        errors.push(`skills[${index}] must include category and comma-separated items.`);
+      }
+    });
+  }
+
+  data.projects.forEach((project, index) => {
+    if (!project.name) {
+      errors.push(`projects[${index}] must include a project name.`);
+    }
+    if (project.highlights.length === 0) {
+      errors.push(`projects[${index}] ("${project.name}") must have at least one highlight.`);
+    }
+  });
+
+  if (data.education.length === 0) {
+    errors.push('education section must contain at least one item.');
+  } else {
+    data.education.forEach((edu, index) => {
+      if (!edu.school || !edu.degree || !edu.period) {
+        errors.push(`education[${index}] must include school, degree, and _period_.`);
+      }
+    });
+  }
+
+  return errors;
+}
+
 export function parseResumeMarkdown(markdown: string): ResumeData {
-  const normalized = markdown.replace(/^\uFEFF/, '');
-  const firstSectionIndex = normalized.search(/^## /m);
-  const headerBlock =
-    firstSectionIndex === -1 ? normalized : normalized.slice(0, firstSectionIndex);
-  const body = firstSectionIndex === -1 ? '' : normalized.slice(firstSectionIndex);
+  const { frontmatter, content } = extractFrontmatter(markdown);
+  const firstSectionMatch = content.search(/^(?:<!--\s*section:\s*[a-zA-Z_-]+\s*-->|## )/m);
+  const introBlock = firstSectionMatch === -1 ? content : content.slice(0, firstSectionMatch);
+  const body = firstSectionMatch === -1 ? '' : content.slice(firstSectionMatch);
   const sections = splitSections(body);
 
   return {
-    profile: parseProfileHeader(headerBlock),
-    experience: parseExperience(sections.get('工作經歷') ?? ''),
-    projects: parseProjects(sections.get('專案作品') ?? ''),
-    skills: parseSkills(sections.get('專業技能') ?? ''),
-    languages: parseLanguages(sections.get('語言能力') ?? ''),
-    education: parseEducation(sections.get('學歷') ?? ''),
+    profile: parseProfile(frontmatter, introBlock),
+    experience: parseExperience(sections.get('experience') ?? ''),
+    projects: parseProjects(sections.get('projects') ?? ''),
+    skills: parseSkills(sections.get('skills') ?? ''),
+    languages: parseLanguages(sections.get('languages') ?? ''),
+    education: parseEducation(sections.get('education') ?? ''),
   };
+}
+
+export function parseAndValidateResumeMarkdown(markdown: string): ResumeData {
+  const data = parseResumeMarkdown(markdown);
+  const errors = validateResumeData(data);
+  if (errors.length > 0) {
+    throw new Error(`Invalid resume markdown:\n- ${errors.join('\n- ')}`);
+  }
+  return data;
 }

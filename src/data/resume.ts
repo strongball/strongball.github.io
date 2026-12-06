@@ -1,5 +1,5 @@
 import rawResumeMarkdown from '../../resume/resume.md?raw';
-import { parseResumeMarkdown } from './parseResumeMd.ts';
+import { parseAndValidateResumeMarkdown } from './parseResumeMd.ts';
 
 export type {
   ContactLink,
@@ -15,4 +15,4 @@ export type {
 
 export const resumeMarkdown: string = rawResumeMarkdown;
 
-export const resumeData = parseResumeMarkdown(rawResumeMarkdown);
+export const resumeData = parseAndValidateResumeMarkdown(rawResumeMarkdown);

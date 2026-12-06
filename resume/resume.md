@@ -1,11 +1,30 @@
-# 王豪逸 Howie Wang
+---
+name: 王豪逸
+englishName: Howie Wang
+title: Senior Frontend / Full-Stack Engineer
+experienceYears: 7 年以上工作經歷
+contacts:
+  - label: Email
+    value: ms0407954@gmail.com
+    href: mailto:ms0407954@gmail.com
+    type: email
+  - label: GitHub
+    value: github.com/strongball
+    href: https://github.com/strongball
+    type: github
+  - label: Website
+    value: strongball.github.io
+    href: https://strongball.github.io
+    type: website
+---
 
-**Senior Frontend / Full-Stack Engineer** · 7 年以上工作經歷  
-Email: [ms0407954@gmail.com](mailto:ms0407954@gmail.com) · GitHub: [github.com/strongball](https://github.com/strongball) · Website: [strongball.github.io](https://strongball.github.io)
+# 王豪逸 Howie Wang
 
 擁有 7 年以上軟體開發經驗，深耕金融交易平台架構、跨系統共用元件與可組合式業務模組設計，並擅長 React、TypeScript、高負載 Canvas 圖表重構與 WebSocket 即時數據處理。同時負責 Node.js 策略回測與實盤執行引擎，將策略 Runner 容器化（Docker）並運行於 Kubernetes 環境以支援多策略並行執行，亦具備 LLM 即時串流（Streaming）與 Human-in-the-Loop (HITL) 應用整合、Flutter 跨平台與 Next.js 全端開發經驗。
 
 ---
+
+<!-- section: experience -->
 
 ## 工作經歷
 
@@ -67,6 +86,8 @@ _2019/2 – 2020/3（1年2個月）_
 
 ---
 
+<!-- section: skills -->
+
 ## 專業技能
 
 - **程式語言**：TypeScript, JavaScript, Python, Dart
@@ -75,6 +96,8 @@ _2019/2 – 2020/3（1年2個月）_
 - **AI 技術與應用**：LLM, LangChain, LangGraph, Streaming / Tool Calling, PyTorch
 
 ---
+
+<!-- section: projects -->
 
 ## 專案作品
 
@@ -89,6 +112,8 @@ _2019/2 – 2020/3（1年2個月）_
 `React 19` `TypeScript` `LangGraph` `Gemini API` `Supabase` `Google Maps`
 
 ---
+
+<!-- section: education -->
 
 ## 學歷
 
