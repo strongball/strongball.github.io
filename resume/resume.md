@@ -25,7 +25,7 @@ _2022/9 – 仍在職_
 #### 交易平台 Web 與跨平台 APP
 
 - **Web 交易與即時數據**：開發外匯 (Forex) 與 CFD 交易系統、保證金／損益計算引擎，並透過 WebSocket 優化高頻即時數據更新。
-- **Flutter 跨平台交易 APP**：三個月內完成核心交易流程，並以 CustomPainter 實作支援手勢縮放與技術指標的高效能圖表。
+- **Flutter 跨平台交易 APP**：獨立從零建置並串接完整交易 API，針對高頻即時數據與複雜金融圖表需求，將 Web Canvas 架構經驗遷移至 Flutter，以 `CustomPainter` 自研手勢縮放與技術指標圖表。
 
 #### Node.js 後端策略引擎與容器化架構
 
