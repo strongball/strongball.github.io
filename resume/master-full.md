@@ -17,7 +17,7 @@ _2022/9 – 仍在職_
 
 #### 共用元件與多系統整合
 
-- **共用 UI 元件庫與功能模組化**：盤點並重整公司內部多套系統，建立跨系統共用 UI 元件庫，將核心交易與帳號管理等各項功能模組化抽離，讓不同團隊的專案能簡單引入複用，支援多團隊平行開發。
+- **共用 UI 元件庫與功能模組化**：盤點並重整公司內部多套系統，建立跨系統共用 UI 元件庫，將核心交易與帳號管理等各項功能模組化抽離，讓不同團隊的專案能簡單引入複用。
 - **架構模組化與解耦**：針對既有大型專案進行架構重構，將核心交易邏輯與 UI 介面解耦封裝為獨立模組，提升系統擴充性與跨產品線整合效率。
 
 #### AI 交易助手與人機協作
@@ -93,7 +93,7 @@ _2018/8 – 2018/12（5個月）_
 - Live Demo: [strongball.github.io/travel-web/?demo=1](https://strongball.github.io/travel-web/?demo=1)
 - Showcase: [strongball.github.io/travel-web/showcase/](https://strongball.github.io/travel-web/showcase/)
 - **瀏覽器端 LangGraph 狀態機與 HITL**：於前端運行 LangGraph 工作流並以 Supabase Postgres RLS Checkpointer 持久化對話狀態；支援多日行程讀取、路線衝突診斷與 Tavily 聯網搜尋，針對行程與待辦異動實作 Human-in-the-Loop (HITL) 中斷確認流程，確保資料變更可控。
-- **Gemini 結構化解析與模型容錯**：採用 `@google/genai` Structured Outputs（`responseSchema`）結合 Zod `safeParse` 型別驗證萃取多語系收據明細與翻譯，實作即時金額核對與多模型自動降級（Fallback）機制，掃描結果僅暫存瀏覽器草稿、不自動寫入資料庫。
+- **AI 收據掃描記帳**：整合 Gemini API 結構化解析多語系收據品項與金額，簡化記帳流程並支援即時金額核對，掃描結果僅暫存瀏覽器草稿、不自動寫入資料庫。
 - **零金鑰安全架構**：透過 JWT 驗證的 Supabase Edge Functions（`gemini-proxy` / `tavily-proxy`）代理外部 AI API（前端零金鑰暴露），搭配 Postgres RLS 與私有 Storage 落實資料隔離。
 - **Google Maps 路線規劃**：整合 Maps JS、Places API (New) 與 Routes API 進行景點搜尋與每日動線規劃。
 

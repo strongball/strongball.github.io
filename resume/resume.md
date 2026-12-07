@@ -34,7 +34,7 @@ _2022/9 – 仍在職_
 
 #### 共用元件與可組合式業務模組
 
-- **跨產品業務模組化與隨插即用**：主導規劃公司通用 UI 元件與核心業務模組（如登入／帳號、下單／交易模組），將業務邏輯與介面高度解耦並制定統一開發規範，讓官網與各產品團隊能依商業目標自由組合接入、加速平行開發。
+- **跨產品業務模組化與隨插即用**：主導規劃公司通用 UI 元件與核心業務模組（如登入／帳號、下單／交易模組），將業務邏輯與介面高度解耦並制定統一開發規範，讓官網與各產品團隊能依商業目標自由組合接入。
 
 #### 高效能 Canvas 圖表庫
 
@@ -106,7 +106,7 @@ _2019/2 – 2020/3（1年2個月）_
 - GitHub: [github.com/strongball/travel-web](https://github.com/strongball/travel-web)
 - Live Demo: [strongball.github.io/travel-web/?demo=1](https://strongball.github.io/travel-web/?demo=1)
 - **瀏覽器端 LangGraph 狀態機與 HITL**：於前端運行 LangGraph 工作流並以 Supabase Postgres 持久化對話狀態；針對行程與待辦異動實作 Human-in-the-Loop (HITL) 中斷確認流程，確保資料變更可控。
-- **Gemini 結構化解析與模型容錯**：採用 @google/genai Structured Outputs（responseSchema）結合 Zod 型別驗證萃取多語系收據明細，實作即時金額核對與多模型自動降級（Fallback）機制。
+- **AI 收據掃描記帳**：整合 Gemini API 解析多語系收據，自動萃取出消費品項與金額並即時核對，簡化記帳流程。
 - **零金鑰安全架構與地圖整合**：透過 JWT 驗證的 Supabase Edge Functions 代理外部 AI API（前端零金鑰暴露），搭配 Postgres RLS 落實資料隔離，並整合 Google Maps API 規劃每日動線。
 
 `React 19` `TypeScript` `LangGraph` `Gemini API` `Supabase` `Google Maps`

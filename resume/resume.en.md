@@ -34,7 +34,7 @@ _2022/9 – Present_
 
 #### Shared UI & Composable Business Modules
 
-- **Cross-Product Modularity**: Spearheaded the architecture of shared UI components and core business modules (authentication/account, order/trading flows), decoupling business logic from presentation and establishing unified conventions so multiple product teams can compose and ship in parallel.
+- **Cross-Product Modularity**: Spearheaded the architecture of shared UI components and core business modules (authentication/account, order/trading flows), decoupling business logic from presentation and establishing unified conventions so multiple product teams can compose and integrate seamlessly.
 
 #### High-Performance Canvas Charting Library
 
@@ -106,7 +106,7 @@ _2019/2 – 2020/3 (1 yr 2 mos)_
 - GitHub: [github.com/strongball/travel-web](https://github.com/strongball/travel-web)
 - Live Demo: [strongball.github.io/travel-web/?demo=1](https://strongball.github.io/travel-web/?demo=1)
 - **Browser-Side LangGraph & HITL**: Executed LangGraph workflows directly in the browser with Supabase Postgres state persistence; implemented Human-in-the-Loop (HITL) interrupt confirmation for itinerary and todo mutations.
-- **Gemini Structured Outputs & Model Fallback**: Used `@google/genai` Structured Outputs (`responseSchema`) with Zod validation to parse multilingual receipts, featuring real-time amount verification and automatic multi-model fallback.
+- **AI Receipt Scanning for Expense Tracking**: Integrated Gemini API to parse multilingual receipts, automatically extracting line items and amounts with real-time total verification to streamline expense entry.
 - **Zero-Key Security & Maps Integration**: Proxied external AI APIs via JWT-authenticated Supabase Edge Functions (zero client-side API key exposure), enforced data isolation with Postgres RLS, and integrated Google Maps API for daily route planning.
 
 `React 19` `TypeScript` `LangGraph` `Gemini API` `Supabase` `Google Maps`
