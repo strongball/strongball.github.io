@@ -1,26 +1,35 @@
-import { ArrowLeft, Download, FileDown, Printer } from 'lucide-react';
+import { ArrowLeft, Download, FileDown, Globe, Printer } from 'lucide-react';
+import type { UiCopy } from '../data/i18n.ts';
 import type { ResumeData } from '../data/resume.ts';
 
 interface PdfPreviewPageProps {
   data: ResumeData;
   rawMarkdown: string;
+  copy: UiCopy;
   onBack: () => void;
+  onToggleLocale: () => void;
 }
 
 function handlePrint() {
   window.print();
 }
 
-export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProps) {
-  const pdfHref = `${import.meta.env.BASE_URL}resume.pdf`;
-  const pdfFilename = 'Howie_Wang_Resume.pdf';
+export function PdfPreviewPage({
+  data,
+  rawMarkdown,
+  copy,
+  onBack,
+  onToggleLocale,
+}: PdfPreviewPageProps) {
+  const pdfHref = `${import.meta.env.BASE_URL}${copy.pdf.pdfPath}`;
+  const pdfFilename = copy.pdf.pdfDownloadName;
 
   const handleDownloadMarkdown = () => {
     const blob = new Blob([rawMarkdown], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'resume.md';
+    link.download = copy.pdf.mdFilename;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -37,26 +46,33 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>返回網站</span>
+              <span>{copy.pdf.backToSite}</span>
             </button>
             <div className="hidden sm:block">
               <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                A4 PDF 預覽與匯出
+                {copy.pdf.title}
               </p>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                資料同步自 resume/resume.md · 支援一鍵下載 A4 PDF 或瀏覽器列印
-              </p>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">{copy.pdf.subtitle}</p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              onClick={onToggleLocale}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            >
+              <Globe className="h-3.5 w-3.5" />
+              <span>{copy.nav.switchToLocaleLabel}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={handleDownloadMarkdown}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
               <Download className="h-3.5 w-3.5" />
-              <span>下載 .md</span>
+              <span>{copy.pdf.downloadMd}</span>
             </button>
 
             <button
@@ -65,7 +81,7 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
               <Printer className="h-3.5 w-3.5" />
-              <span>列印</span>
+              <span>{copy.pdf.print}</span>
             </button>
 
             <a
@@ -74,7 +90,7 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
               className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
             >
               <FileDown className="h-3.5 w-3.5" />
-              <span>下載 PDF</span>
+              <span>{copy.pdf.downloadPdf}</span>
             </a>
           </div>
         </div>
@@ -89,9 +105,11 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
               <div>
                 <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
                   {data.profile.name}
-                  <span className="ml-2.5 text-base font-normal text-zinc-500">
-                    {data.profile.englishName}
-                  </span>
+                  {data.profile.englishName && data.profile.englishName !== data.profile.name ? (
+                    <span className="ml-2.5 text-base font-normal text-zinc-500">
+                      {data.profile.englishName}
+                    </span>
+                  ) : null}
                 </h1>
                 <p className="mt-0.5 font-mono text-xs font-medium text-zinc-700">
                   {data.profile.title}
@@ -118,7 +136,7 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
           {/* Experience */}
           <section className="mt-5">
             <h2 className="border-b border-zinc-200 pb-1 text-xs font-bold uppercase tracking-wider text-zinc-800">
-              工作經歷 Experience
+              {copy.sections.experience}
             </h2>
             <div className="mt-3 space-y-4">
               {data.experience.map((item) => (
@@ -179,7 +197,7 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
           {/* Skills & Languages */}
           <section className="mt-5">
             <h2 className="border-b border-zinc-200 pb-1 text-xs font-bold uppercase tracking-wider text-zinc-800">
-              專業技能與語言 Skills &amp; Languages
+              {copy.sections.skills}
             </h2>
             <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
               {data.skills.map((group) => (
@@ -191,7 +209,9 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
             </div>
             {data.languages.length > 0 ? (
               <div className="mt-2 text-[11px] text-zinc-700">
-                <strong className="font-semibold text-zinc-800">語言能力：</strong>
+                <strong className="font-semibold text-zinc-800">
+                  {copy.sections.languagesLabel}：
+                </strong>
                 {data.languages.map((lang) => (
                   <span key={lang.text}>
                     {lang.label ? `${lang.label}（${lang.text}）` : lang.text}
@@ -205,7 +225,7 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
           {data.projects.length > 0 ? (
             <section className="mt-5">
               <h2 className="border-b border-zinc-200 pb-1 text-xs font-bold uppercase tracking-wider text-zinc-800">
-                專案作品 Projects
+                {copy.sections.projects}
               </h2>
               <div className="mt-3 space-y-3">
                 {data.projects.map((project) => (
@@ -263,7 +283,7 @@ export function PdfPreviewPage({ data, rawMarkdown, onBack }: PdfPreviewPageProp
           {/* Education */}
           <section className="mt-5">
             <h2 className="border-b border-zinc-200 pb-1 text-xs font-bold uppercase tracking-wider text-zinc-800">
-              學歷 Education
+              {copy.sections.education}
             </h2>
             <div className="mt-2 space-y-1.5">
               {data.education.map((edu) => (

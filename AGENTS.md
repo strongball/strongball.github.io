@@ -6,20 +6,24 @@
 
 `resume/` 目錄採用「**完整母文件**」與「**情境萃取展示版**」分離管理：
 
-| 檔案                    | 角色                         | 用途與原則                                                                                                                                |
-| ----------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `resume/master-full.md` | **母文件（Master Source）**  | 完整保存所有工作經歷細節、專案背景、技術選型、量化成果與歷史紀錄，不直接渲染到網頁。                                                      |
-| `resume/resume.md`      | **展示版（Active Display）** | 依據目標職缺或投遞情境（如 Senior Frontend、Full-Stack、AI Engineer）自 `master-full.md` 萃取整理而成。網站首頁與 A4 PDF 皆直接讀取此檔。 |
+| 檔案                    | 角色                             | 用途與原則                                                                                                                                             |
+| ----------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `resume/master-full.md` | **母文件（Master Source）**      | 完整保存所有工作經歷細節、專案背景、技術選型、量化成果與歷史紀錄，不直接渲染到網頁。                                                                   |
+| `resume/resume.md`      | **中文展示版（Active Display）** | 依據目標職缺或投遞情境（如 Senior Frontend、Full-Stack、AI Engineer）自 `master-full.md` 萃取整理而成。中文網站首頁與 `dist/resume.pdf` 直接讀取此檔。 |
+| `resume/resume.en.md`   | **英文展示版（Active Display）** | 與 `resume.md` 對應之英文版履歷。英文網站首頁（`?lang=en`）與 `dist/resume.en.pdf` 直接讀取此檔，UI 固定文案定義於 `src/data/i18n.ts`。                |
 
-### 更新工作流規則
+### 更新工作流規則（Master-First & Dual-Sync）
 
-1. **新增／補充真實經歷時，先改母文件**：
-   - 若有新專案、新數據、新技術或更完整的描述，**優先寫入 `resume/master-full.md`**，再依需要萃取精簡版更新到 `resume/resume.md`。
-2. **針對職缺／情境調整 `resume/resume.md` 時，從母文件提取**：
+1. **新增／補充真實經歷時，先改母文件（Master-First）**：
+   - 若有新專案、新數據、新技術或更完整的描述，**優先寫入 `resume/master-full.md`**，再依需要萃取精簡版更新到 `resume/resume.md` 與 `resume/resume.en.md`。
+2. **針對職缺／情境調整時，從母文件提取並維持雙語同步（Dual-Sync）**：
    - 調整重點、刪減不相關項目或改寫敘述角度時，必須以 `resume/master-full.md` 為事實依據，**不可憑空捏造母文件沒有的經歷或數據**。
-   - 若使用者在對話中補充了新的真實經歷或數據，除了更新 `resume/resume.md`，也要**同步補回 `resume/master-full.md`**，避免母文件過時。
-3. **篇幅與 PDF 版面控制**：
-   - `resume/resume.md` 應維持精簡重點，避免過長導致 `#pdf` / `pnpm pdf` 產出的 A4 版面溢出。
+   - 若使用者在對話中補充了新的真實經歷或數據，除了更新展示版，也要**同步補回 `resume/master-full.md`**，避免母文件過時。
+   - 更新 `resume/resume.md` 時，預設應**同步更新 `resume/resume.en.md`**（除非使用者明確指定僅調整單一語系），並確保兩者的新增／刪減經歷與量化指標一致。
+3. **英文履歷撰寫準則**：
+   - 翻譯或改寫 `resume/resume.en.md` 時**勿逐字直譯**，應採用英文技術履歷慣用的 **Action Verb + Technical Scope + Impact** 句型（如 _Spearheaded_、_Refactored_、_Architected_），技術專有名詞維持業界標準寫法。
+4. **篇幅與 PDF 版面控制**：
+   - `resume/resume.md` 與 `resume/resume.en.md` 皆應維持精簡重點（英文通常較佔行數），避免過長導致 `#pdf` / `pnpm pdf` 產出的 `dist/resume.pdf` 與 `dist/resume.en.pdf` A4 版面溢出。
 
 ---
 

@@ -1,20 +1,30 @@
-import { FileText, Moon, Sun, Terminal } from 'lucide-react';
+import { FileText, Globe, Moon, Sun, Terminal } from 'lucide-react';
+import type { UiCopy } from '../data/i18n.ts';
 
 interface NavbarProps {
   name: string;
   isDark: boolean;
+  copy: UiCopy['nav'];
   onToggleTheme: () => void;
+  onToggleLocale: () => void;
   onOpenPdfPreview: () => void;
 }
 
-const navItems = [
-  { label: '經歷', href: '#experience' },
-  { label: '技能', href: '#skills' },
-  { label: '專案', href: '#projects' },
-  { label: '學歷', href: '#education' },
-];
+export function Navbar({
+  name,
+  isDark,
+  copy,
+  onToggleTheme,
+  onToggleLocale,
+  onOpenPdfPreview,
+}: NavbarProps) {
+  const navItems = [
+    { label: copy.experience, href: '#experience' },
+    { label: copy.skills, href: '#skills' },
+    { label: copy.projects, href: '#projects' },
+    { label: copy.education, href: '#education' },
+  ];
 
-export function Navbar({ name, isDark, onToggleTheme, onOpenPdfPreview }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-zinc-50/85 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/85 print:hidden">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
@@ -45,13 +55,23 @@ export function Navbar({ name, isDark, onToggleTheme, onOpenPdfPreview }: Navbar
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 shadow-xs transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
           >
             <FileText className="h-3.5 w-3.5" />
-            <span>PDF 預覽 / 匯出</span>
+            <span>{copy.pdfPreview}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleLocale}
+            aria-label={`Switch language to ${copy.switchToLocaleLabel}`}
+            className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 shadow-xs transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          >
+            <Globe className="h-3.5 w-3.5" />
+            <span>{copy.switchToLocaleLabel}</span>
           </button>
 
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={isDark ? '切換為淺色模式' : '切換為深色模式'}
+            aria-label={isDark ? copy.toggleLight : copy.toggleDark}
             className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 shadow-xs transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}

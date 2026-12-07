@@ -6,7 +6,9 @@ import { Navbar } from './components/Navbar.tsx';
 import { PdfPreviewPage } from './components/PdfPreviewPage.tsx';
 import { ProjectsSection } from './components/ProjectsSection.tsx';
 import { SkillsSection } from './components/SkillsSection.tsx';
-import { resumeData, resumeMarkdown } from './data/resume.ts';
+import { parseLocale, uiCopy } from './data/i18n.ts';
+import type { Locale } from './data/i18n.ts';
+import { resumes } from './data/resume.ts';
 
 const currentYear = new Date().getFullYear();
 
@@ -15,6 +17,18 @@ function getInitialDark(): boolean {
     return false;
   }
   return document.documentElement.classList.contains('dark');
+}
+
+function getInitialLocale(): Locale {
+  if (typeof window === 'undefined') {
+    return 'zh';
+  }
+  const params = new URLSearchParams(window.location.search);
+  const fromQuery = params.get('lang');
+  if (fromQuery === 'en' || fromQuery === 'zh') {
+    return fromQuery;
+  }
+  return parseLocale(localStorage.getItem('locale'));
 }
 
 function isPdfHash(): boolean {
@@ -26,11 +40,19 @@ function isPdfHash(): boolean {
 
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(getInitialDark);
+  const [locale, setLocale] = useState<Locale>(getInitialLocale);
   const [showPdfPage, setShowPdfPage] = useState<boolean>(isPdfHash);
 
+  const copy = uiCopy[locale];
+  const { data: resumeData, raw: resumeMarkdown } = resumes[locale];
+
   useEffect(() => {
-    document.title = `${resumeData.profile.name} (${resumeData.profile.englishName}) — Resume`;
-  }, []);
+    document.documentElement.lang = copy.htmlLang;
+    document.title =
+      resumeData.profile.englishName && resumeData.profile.englishName !== resumeData.profile.name
+        ? `${resumeData.profile.name} (${resumeData.profile.englishName}) — Resume`
+        : `${resumeData.profile.name} — Resume`;
+  }, [copy.htmlLang, resumeData.profile.englishName, resumeData.profile.name]);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -39,6 +61,21 @@ export default function App() {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
+  const handleToggleLocale = () => {
+    setLocale((prev) => {
+      const next: Locale = prev === 'zh' ? 'en' : 'zh';
+      localStorage.setItem('locale', next);
+      const url = new URL(window.location.href);
+      if (next === 'en') {
+        url.searchParams.set('lang', 'en');
+      } else {
+        url.searchParams.delete('lang');
+      }
+      window.history.replaceState(null, '', url.toString());
+      return next;
+    });
+  };
 
   const handleOpenPdfPreview = () => {
     window.location.hash = '#pdf';
@@ -63,7 +100,13 @@ export default function App() {
 
   if (showPdfPage) {
     return (
-      <PdfPreviewPage data={resumeData} rawMarkdown={resumeMarkdown} onBack={handleBackToSite} />
+      <PdfPreviewPage
+        data={resumeData}
+        rawMarkdown={resumeMarkdown}
+        copy={copy}
+        onBack={handleBackToSite}
+        onToggleLocale={handleToggleLocale}
+      />
     );
   }
 
@@ -74,31 +117,47 @@ export default function App() {
         className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[420px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(99,102,241,0.14),transparent)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(99,102,241,0.22),transparent)] print:hidden"
       />
       <Navbar
-        name={resumeData.profile.englishName}
+        name={resumeData.profile.englishName || resumeData.profile.name}
         isDark={isDark}
+        copy={copy.nav}
         onToggleTheme={handleToggleTheme}
+        onToggleLocale={handleToggleLocale}
         onOpenPdfPreview={handleOpenPdfPreview}
       />
 
       <main className="relative z-10 mx-auto max-w-5xl px-4 pb-16 sm:px-6 print:max-w-none print:px-0 print:pb-0">
-        <HeroSection profile={resumeData.profile} onOpenPdfPreview={handleOpenPdfPreview} />
-        <ExperienceSection items={resumeData.experience} />
-        <SkillsSection groups={resumeData.skills} languages={resumeData.languages} />
-        <ProjectsSection items={resumeData.projects} />
-        <EducationSection items={resumeData.education} />
+        <HeroSection
+          profile={resumeData.profile}
+          copy={copy.hero}
+          onOpenPdfPreview={handleOpenPdfPreview}
+        />
+        <ExperienceSection items={resumeData.experience} title={copy.sections.experience} />
+        <SkillsSection
+          groups={resumeData.skills}
+          languages={resumeData.languages}
+          title={copy.sections.skills}
+          languagesLabel={copy.sections.languagesLabel}
+        />
+        <ProjectsSection items={resumeData.projects} title={copy.sections.projects} />
+        <EducationSection items={resumeData.education} title={copy.sections.education} />
       </main>
 
       <footer className="relative z-10 border-t border-zinc-200 py-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-500 print:hidden">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
           <span>
-            {resumeData.profile.name} ({resumeData.profile.englishName}) · {currentYear}
+            {resumeData.profile.name}
+            {resumeData.profile.englishName &&
+            resumeData.profile.englishName !== resumeData.profile.name
+              ? ` (${resumeData.profile.englishName})`
+              : ''}{' '}
+            · {currentYear}
           </span>
           <button
             type="button"
             onClick={handleOpenPdfPreview}
             className="cursor-pointer font-medium text-zinc-600 underline-offset-4 hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
           >
-            切換至 A4 PDF 預覽與匯出頁面 →
+            {copy.footer.switchToPdf}
           </button>
         </div>
       </footer>

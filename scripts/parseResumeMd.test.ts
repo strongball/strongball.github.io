@@ -7,6 +7,7 @@ import { parseAndValidateResumeMarkdown } from '../src/data/parseResumeMd.ts';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const resumeMdPath = path.resolve(currentDir, '../resume/resume.md');
+const resumeEnMdPath = path.resolve(currentDir, '../resume/resume.en.md');
 
 test('parses and validates active resume/resume.md', async () => {
   const raw = await fs.readFile(resumeMdPath, 'utf8');
@@ -14,6 +15,18 @@ test('parses and validates active resume/resume.md', async () => {
 
   assert.equal(data.profile.name, '王豪逸');
   assert.equal(data.profile.englishName, 'Howie Wang');
+  assert.ok(data.profile.contacts.length >= 3);
+  assert.ok(data.experience.length >= 3);
+  assert.ok(data.skills.length >= 4);
+  assert.ok(data.projects.length >= 1);
+  assert.ok(data.education.length >= 2);
+});
+
+test('parses and validates active resume/resume.en.md', async () => {
+  const raw = await fs.readFile(resumeEnMdPath, 'utf8');
+  const data = parseAndValidateResumeMarkdown(raw);
+
+  assert.equal(data.profile.name, 'Howie Wang');
   assert.ok(data.profile.contacts.length >= 3);
   assert.ok(data.experience.length >= 3);
   assert.ok(data.skills.length >= 4);

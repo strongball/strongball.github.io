@@ -59,19 +59,26 @@ async function main() {
   const { server, port } = await startStaticServer();
   const browser = await chromium.launch();
 
+  const targets = [
+    { urlPath: '/?lang=zh#pdf', outFile: 'resume.pdf' },
+    { urlPath: '/?lang=en#pdf', outFile: 'resume.en.pdf' },
+  ];
+
   try {
     const page = await browser.newPage();
-    await page.goto(`http://127.0.0.1:${port}/#pdf`, { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);
+    for (const target of targets) {
+      await page.goto(`http://127.0.0.1:${port}${target.urlPath}`, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
 
-    await page.pdf({
-      path: path.join(distDir, 'resume.pdf'),
-      format: 'A4',
-      printBackground: true,
-      preferCSSPageSize: true,
-    });
+      await page.pdf({
+        path: path.join(distDir, target.outFile),
+        format: 'A4',
+        printBackground: true,
+        preferCSSPageSize: true,
+      });
 
-    console.log('Generated dist/resume.pdf');
+      console.log(`Generated dist/${target.outFile}`);
+    }
   } finally {
     await browser.close();
     server.close();

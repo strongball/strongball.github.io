@@ -12,10 +12,12 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react';
+import type { UiCopy } from '../data/i18n.ts';
 import type { ContactLink, ResumeData } from '../data/resume.ts';
 
 interface HeroSectionProps {
   profile: ResumeData['profile'];
+  copy: UiCopy['hero'];
   onOpenPdfPreview: () => void;
 }
 
@@ -32,34 +34,34 @@ function ContactIcon({ type }: { type: ContactLink['type'] }) {
   }
 }
 
-const highlights = [
-  {
-    icon: Zap,
-    label: 'Canvas 圖表庫',
-    value: 'React 組合式重構',
-    accent: 'text-amber-600 dark:text-amber-400 bg-amber-500/10',
-  },
-  {
-    icon: Bot,
-    label: 'AI 交易助手',
-    value: 'Copilot · HITL 協作',
-    accent: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
-  },
-  {
-    icon: Layers,
-    label: '架構與共用元件',
-    value: '跨多系統模組化',
-    accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
-  },
-  {
-    icon: Sparkles,
-    label: '全端與跨平台',
-    value: 'React · Next · Flutter',
-    accent: 'text-sky-600 dark:text-sky-400 bg-sky-500/10',
-  },
-];
+export function HeroSection({ profile, copy, onOpenPdfPreview }: HeroSectionProps) {
+  const highlights = [
+    {
+      icon: Zap,
+      label: copy.highlights.canvas.label,
+      value: copy.highlights.canvas.value,
+      accent: 'text-amber-600 dark:text-amber-400 bg-amber-500/10',
+    },
+    {
+      icon: Bot,
+      label: copy.highlights.ai.label,
+      value: copy.highlights.ai.value,
+      accent: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
+    },
+    {
+      icon: Layers,
+      label: copy.highlights.architecture.label,
+      value: copy.highlights.architecture.value,
+      accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
+    },
+    {
+      icon: Sparkles,
+      label: copy.highlights.crossPlatform.label,
+      value: copy.highlights.crossPlatform.value,
+      accent: 'text-sky-600 dark:text-sky-400 bg-sky-500/10',
+    },
+  ];
 
-export function HeroSection({ profile, onOpenPdfPreview }: HeroSectionProps) {
   return (
     <section id="top" className="pb-12 pt-10 sm:pt-14">
       <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
@@ -83,9 +85,11 @@ export function HeroSection({ profile, onOpenPdfPreview }: HeroSectionProps) {
           <div>
             <h1 className="bg-gradient-to-r from-zinc-950 via-zinc-800 to-zinc-600 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl dark:from-white dark:via-zinc-200 dark:to-zinc-400">
               {profile.name}
-              <span className="ml-3 text-2xl font-normal text-zinc-500 sm:text-3xl dark:text-zinc-400">
-                {profile.englishName}
-              </span>
+              {profile.englishName && profile.englishName !== profile.name ? (
+                <span className="ml-3 text-2xl font-normal text-zinc-500 sm:text-3xl dark:text-zinc-400">
+                  {profile.englishName}
+                </span>
+              ) : null}
             </h1>
             <p className="mt-2 font-mono text-sm font-medium text-indigo-600 sm:text-base dark:text-indigo-400">
               {profile.title}
@@ -103,7 +107,7 @@ export function HeroSection({ profile, onOpenPdfPreview }: HeroSectionProps) {
               className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
             >
               <FileText className="h-3.5 w-3.5" />
-              <span>檢視簡潔版 PDF</span>
+              <span>{copy.viewPdf}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
 

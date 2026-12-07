@@ -4,12 +4,13 @@ import { SectionHeading } from './SectionHeading.tsx';
 
 interface ExperienceSectionProps {
   items: ExperienceItem[];
+  title: string;
 }
 
-export function ExperienceSection({ items }: ExperienceSectionProps) {
+export function ExperienceSection({ items, title }: ExperienceSectionProps) {
   return (
     <section className="py-10">
-      <SectionHeading id="experience" label="01" title="工作經歷 Experience" />
+      <SectionHeading id="experience" label="01" title={title} />
 
       <div className="relative space-y-6 before:absolute before:bottom-4 before:left-[7px] before:top-4 before:w-px before:bg-gradient-to-b before:from-indigo-500/60 before:via-zinc-300 before:to-transparent dark:before:via-zinc-700">
         {items.map((item, idx) => {

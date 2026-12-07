@@ -4,9 +4,10 @@ import { SectionHeading } from './SectionHeading.tsx';
 
 interface ProjectsSectionProps {
   items: ProjectItem[];
+  title: string;
 }
 
-export function ProjectsSection({ items }: ProjectsSectionProps) {
+export function ProjectsSection({ items, title }: ProjectsSectionProps) {
   if (items.length === 0) {
     return null;
   }
@@ -18,7 +19,7 @@ export function ProjectsSection({ items }: ProjectsSectionProps) {
 
   return (
     <section className="py-10 print:py-4">
-      <SectionHeading id="projects" label="03" title="專案作品 Projects" />
+      <SectionHeading id="projects" label="03" title={title} />
 
       <div className={gridClass}>
         {items.map((project) => (

@@ -4,12 +4,13 @@ import { SectionHeading } from './SectionHeading.tsx';
 
 interface EducationSectionProps {
   items: EducationItem[];
+  title: string;
 }
 
-export function EducationSection({ items }: EducationSectionProps) {
+export function EducationSection({ items, title }: EducationSectionProps) {
   return (
     <section className="py-10">
-      <SectionHeading id="education" label="04" title="學歷 Education" />
+      <SectionHeading id="education" label="04" title={title} />
 
       <div className="grid gap-4 sm:grid-cols-2">
         {items.map((edu) => (

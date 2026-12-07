@@ -5,6 +5,8 @@ import { SectionHeading } from './SectionHeading.tsx';
 interface SkillsSectionProps {
   groups: SkillGroup[];
   languages: LanguageItem[];
+  title: string;
+  languagesLabel: string;
 }
 
 function getCategoryIcon(index: number) {
@@ -18,10 +20,10 @@ function getCategoryIcon(index: number) {
   }
 }
 
-export function SkillsSection({ groups, languages }: SkillsSectionProps) {
+export function SkillsSection({ groups, languages, title, languagesLabel }: SkillsSectionProps) {
   return (
     <section className="py-10">
-      <SectionHeading id="skills" label="02" title="專業技能與語言 Skills & Languages" />
+      <SectionHeading id="skills" label="02" title={title} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         {groups.map((group, idx) => {
@@ -59,7 +61,7 @@ export function SkillsSection({ groups, languages }: SkillsSectionProps) {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-700 dark:text-zinc-300">
             <span className="inline-flex items-center gap-2 font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300">
               <Languages className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
-              語言能力
+              {languagesLabel}
             </span>
             {languages.map((lang) => (
               <span key={lang.text} className="text-sm">
