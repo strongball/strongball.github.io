@@ -107,7 +107,7 @@ _2019/2 – 2020/3（1年2個月）_
 - Live Demo: [strongball.github.io/travel-web/?demo=1](https://strongball.github.io/travel-web/?demo=1)
 - **瀏覽器端 LangGraph 狀態機與 HITL**：於前端運行 LangGraph 工作流並以 Supabase Postgres 持久化對話狀態；針對行程與待辦異動實作 Human-in-the-Loop (HITL) 中斷確認流程，確保資料變更可控。
 - **AI 收據掃描記帳**：整合 Gemini API 解析多語系收據，自動萃取出消費品項與金額並即時核對，簡化記帳流程。
-- **零金鑰安全架構與地圖整合**：透過 JWT 驗證的 Supabase Edge Functions 代理外部 AI API（前端零金鑰暴露），搭配 Postgres RLS 落實資料隔離，並整合 Google Maps API 規劃每日動線。
+- **後端 API 代理與權限隔離**：透過 JWT 驗證的 Supabase Edge Functions 代理外部 AI 請求（金鑰僅保留於伺服端），搭配 Postgres RLS 落實資料隔離，並整合 Google Maps API 規劃每日動線。
 
 `React 19` `TypeScript` `LangGraph` `Gemini API` `Supabase` `Google Maps`
 

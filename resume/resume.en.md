@@ -107,7 +107,7 @@ _2019/2 – 2020/3 (1 yr 2 mos)_
 - Live Demo: [strongball.github.io/travel-web/?demo=1](https://strongball.github.io/travel-web/?demo=1)
 - **Browser-Side LangGraph & HITL**: Executed LangGraph workflows directly in the browser with Supabase Postgres state persistence; implemented Human-in-the-Loop (HITL) interrupt confirmation for itinerary and todo mutations.
 - **AI Receipt Scanning for Expense Tracking**: Integrated Gemini API to parse multilingual receipts, automatically extracting line items and amounts with real-time total verification to streamline expense entry.
-- **Zero-Key Security & Maps Integration**: Proxied external AI APIs via JWT-authenticated Supabase Edge Functions (zero client-side API key exposure), enforced data isolation with Postgres RLS, and integrated Google Maps API for daily route planning.
+- **Server-Side API Proxy & Access Control**: Proxied third-party AI requests through JWT-authenticated Supabase Edge Functions to keep credentials server-side, enforced per-user data isolation with Postgres RLS, and integrated Google Maps API for daily route planning.
 
 `React 19` `TypeScript` `LangGraph` `Gemini API` `Supabase` `Google Maps`
 
