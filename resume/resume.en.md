@@ -49,7 +49,7 @@ _2022/9 – Present_
 #### Node.js Strategy Engine & Containerized Infrastructure
 
 - **Backtesting & Long-Running Execution**: Built a Node.js trading strategy backtesting engine and long-running live execution runners, verified with `node:test` unit tests for core financial logic.
-- **Docker / Kubernetes Scaling**: Containerized strategy runners with Docker and deployed on Kubernetes (K8s) to support isolated multi-strategy parallel execution and horizontal scaling.
+- **Docker / Kubernetes Multi-Pod Scaling & Sync**: Containerized strategy runners with Docker on Kubernetes (K8s), supporting multiple strategies per Pod with horizontal Pod scaling; solved multi-process state synchronization across Pods to track active vs. unassigned strategies and prevent duplicate execution.
 
 #### AI Trading Copilot & Real-Time Streaming
 
@@ -93,7 +93,7 @@ _2019/2 – 2020/3 (1 yr 2 mos)_
 - **Languages**: TypeScript, JavaScript, Python, Dart
 - **Frontend & Tooling**: React, Next.js, Canvas, pnpm, Nx, Vitest, Flutter
 - **Backend & Infrastructure**: Node.js, GraphQL, WebSocket, Docker, Kubernetes (K8s)
-- **AI & ML**: LLM, LangChain, LangGraph, Streaming / Tool Calling, PyTorch
+- **AI & ML**: LangGraph, LangChain, PyTorch
 
 ---
 

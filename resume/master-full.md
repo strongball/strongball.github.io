@@ -34,14 +34,15 @@ _2022/9 – 仍在職_
 
 - **金融核心邏輯實作**：參與外匯 (Forex) 與 CFD 交易系統開發，實作保證金與損益計算引擎，並支援多幣別匯率換算。
 - **高頻即時數據處理**：串接 WebSocket 並優化前端狀態更新頻率，確保在極端市場波動下介面仍維持流暢操作體驗。
-- **策略回測與實盤執行**：開發交易策略回測系統與歷史數據驗證流程，並建置策略於實盤交易環境中的執行與銜接機制。
+- **Node.js 策略回測與實盤執行**：以 Node.js 開發交易策略回測系統與長時間穩定運行的實盤策略執行服務（Long-running Runner），並使用 Node.js 內建測試工具（`node:test`）驗證核心邏輯正確性。
+- **Docker / Kubernetes 多 Pod 水平擴充與同步**：將策略 Runner 容器化（Docker）並運行於 Kubernetes (K8s) 環境，採「單一 Pod 運行多策略、Pod 可無限水平擴展」設計；解決多 Pod／多程序間的策略狀態同步問題，即時追蹤策略運行歸屬，避免重複執行或漏跑。
 
 #### 交易平台 APP
 
 - **跨平台交易應用**：使用 Flutter 開發行動端交易應用程式，於三個月內完成核心交易流程上線。
 - **自定義手勢繪圖**：運用 CustomPainter 於 Flutter 環境實作高效能金融圖表，支援流暢的手勢縮放、平移及多維度即時技術指標顯示。
 
-`React` `TypeScript` `Canvas` `WebSocket` `Node.js` `LLM` `AI Agent` `Flutter` `Dart`
+`React` `TypeScript` `Canvas` `WebSocket` `Node.js` `Docker` `Kubernetes` `LLM` `AI Agent` `Flutter` `Dart`
 
 ---
 

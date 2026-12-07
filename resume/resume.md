@@ -49,7 +49,7 @@ _2022/9 – 仍在職_
 #### Node.js 後端策略引擎與容器化架構
 
 - **策略回測與長時實盤執行**：以 Node.js 開發交易策略回測系統與長時間穩定運行的實盤策略執行服務（Long-running Runner），並使用 Node.js 內建測試工具（`node:test`）驗證核心邏輯正確性。
-- **Docker / Kubernetes 並行擴充**：將策略 Runner 容器化（Docker）並運行於 Kubernetes (K8s) 環境，支援多 Runner 隔離並行執行與水平擴充。
+- **Docker / Kubernetes 多 Pod 水平擴充與同步**：將策略 Runner 容器化（Docker）並運行於 Kubernetes (K8s) 環境，採「單一 Pod 運行多策略、Pod 可無限水平擴展」設計；解決多 Pod／多程序間的策略狀態同步問題，即時追蹤策略運行歸屬，避免重複執行或漏跑。
 
 #### AI 交易助手與即時串流協作
 
@@ -93,7 +93,7 @@ _2019/2 – 2020/3（1年2個月）_
 - **程式語言**：TypeScript, JavaScript, Python, Dart
 - **前端與工程化**：React, Next.js, Canvas, pnpm, Nx, Vitest, Flutter
 - **後端與基礎設施**：Node.js, GraphQL, WebSocket, Docker, Kubernetes (K8s)
-- **AI 技術與應用**：LLM, LangChain, LangGraph, Streaming / Tool Calling, PyTorch
+- **AI 技術與應用**：LangGraph, LangChain, PyTorch
 
 ---
 
