@@ -61,7 +61,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       viewPdf: '檢視簡潔版 PDF',
       highlights: {
         canvas: { label: 'Canvas 圖表庫', value: 'React 組合式重構' },
-        ai: { label: 'AI 交易助手', value: 'Copilot · HITL 協作' },
+        ai: { label: 'AI 交易助手', value: 'Streaming · Tool Calling' },
         architecture: { label: '架構與共用元件', value: '跨多系統模組化' },
         crossPlatform: { label: '全端與跨平台', value: 'React · Next · Flutter' },
       },
@@ -104,7 +104,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       viewPdf: 'View A4 PDF',
       highlights: {
         canvas: { label: 'Canvas Charting', value: 'Composable React API' },
-        ai: { label: 'AI Trading Copilot', value: 'Streaming · HITL Flows' },
+        ai: { label: 'AI Trading Copilot', value: 'Streaming · Tool Calling' },
         architecture: { label: 'Shared Architecture', value: 'Cross-Product Modules' },
         crossPlatform: { label: 'Full-Stack & Mobile', value: 'React · Next · Flutter' },
       },

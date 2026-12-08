@@ -20,7 +20,7 @@ contacts:
 
 # Howie Wang
 
-Senior software engineer with 7+ years of experience specializing in financial trading platforms, cross-system shared UI libraries, and composable business modules. Deep expertise in React, TypeScript, high-load Canvas chart refactoring, and real-time WebSocket data pipelines. Experienced in building Node.js strategy backtesting and live execution runners containerized with Docker on Kubernetes, as well as LLM streaming, Human-in-the-Loop (HITL) workflows, Flutter cross-platform apps, and Next.js full-stack development.
+Senior software engineer with 7+ years of experience specializing in financial trading platforms, cross-system shared UI libraries, and composable business modules. Deep expertise in React, TypeScript, high-load Canvas chart refactoring, and real-time WebSocket data pipelines. Experienced in building Node.js strategy backtesting and live execution runners containerized with Docker on Kubernetes, as well as LLM streaming and Tool Calling integration, Flutter cross-platform apps, and Next.js full-stack development.
 
 ---
 
@@ -51,10 +51,10 @@ _2022/9 – Present_
 - **Backtesting & Long-Running Execution**: Built a Node.js trading strategy backtesting engine and long-running live execution runners, verified with `node:test` unit tests for core financial logic.
 - **Docker / Kubernetes Multi-Pod Scaling & Sync**: Containerized strategy runners with Docker on Kubernetes (K8s), supporting multiple strategies per Pod with horizontal Pod scaling; solved multi-process state synchronization across Pods to track active vs. unassigned strategies and prevent duplicate execution.
 
-#### AI Trading Copilot & Real-Time Streaming
+#### AI Trading Assistant & System Integration
 
-- **Streaming & Bidirectional Chart Interaction**: Implemented real-time LLM streaming output and Tool Calling progress visualization, enabling users to apply technical indicators and chart drawings directly via natural language commands.
-- **Tool Calling & Human-in-the-Loop (HITL)**: Designed end-to-end Tool Calling orchestration integrating account state and live market queries, with conversational confirmation and HITL guardrails for high-risk order execution.
+- **Integrating AI Chat with Trading Systems**: Connected the AI assistant to existing trading workflows via end-to-end Tool Calling, supporting account/market queries, order flows, and natural-language chart indicator and drawing controls.
+- **Streaming & Interactive UX**: Implemented real-time LLM streaming and Tool Calling progress visibility to reduce perceived latency and deliver a smooth, responsive chat-to-chart user experience.
 
 `TypeScript` `React` `Node.js` `Docker` `Kubernetes` `Nx` `pnpm` `Canvas` `WebSocket` `LLM` `LangGraph` `Vitest` `Flutter`
 
@@ -105,7 +105,7 @@ _2019/2 – 2020/3 (1 yr 2 mos)_
 
 - GitHub: [github.com/strongball/travel-web](https://github.com/strongball/travel-web)
 - Live Demo: [strongball.github.io/travel-web/?demo=1](https://strongball.github.io/travel-web/?demo=1)
-- **Browser-Side LangGraph & HITL**: Executed LangGraph workflows directly in the browser with Supabase Postgres state persistence; implemented Human-in-the-Loop (HITL) interrupt confirmation for itinerary and todo mutations.
+- **Browser-Side LangGraph Integration**: Executed LangGraph workflows directly in the browser with Supabase Postgres state persistence, connecting AI chat directly to itinerary and todo updates for a responsive planning experience.
 - **AI Receipt Scanning for Expense Tracking**: Integrated Gemini API to parse multilingual receipts, automatically extracting line items and amounts with real-time total verification to streamline expense entry.
 - **Server-Side API Proxy & Access Control**: Proxied third-party AI requests through JWT-authenticated Supabase Edge Functions to keep credentials server-side, enforced per-user data isolation with Postgres RLS, and integrated Google Maps API for daily route planning.
 

@@ -20,7 +20,7 @@ contacts:
 
 # 王豪逸 Howie Wang
 
-擁有 7 年以上軟體開發經驗，深耕金融交易平台架構、跨系統共用元件與可組合式業務模組設計，並擅長 React、TypeScript、高負載 Canvas 圖表重構與 WebSocket 即時數據處理。同時負責 Node.js 策略回測與實盤執行引擎，將策略 Runner 容器化（Docker）並運行於 Kubernetes 環境以支援多策略並行執行，亦具備 LLM 即時串流（Streaming）與 Human-in-the-Loop (HITL) 應用整合、Flutter 跨平台與 Next.js 全端開發經驗。
+擁有 7 年以上軟體開發經驗，深耕金融交易平台架構、跨系統共用元件與可組合式業務模組設計，並擅長 React、TypeScript、高負載 Canvas 圖表重構與 WebSocket 即時數據處理。同時負責 Node.js 策略回測與實盤執行引擎，將策略 Runner 容器化（Docker）並運行於 Kubernetes 環境以支援多策略並行執行，亦具備 LLM 即時串流（Streaming）與 Tool Calling 對話式應用整合、Flutter 跨平台與 Next.js 全端開發經驗。
 
 ---
 
@@ -51,10 +51,10 @@ _2022/9 – 仍在職_
 - **策略回測與長時實盤執行**：以 Node.js 開發交易策略回測系統與長時間穩定運行的實盤策略執行服務（Long-running Runner），並使用 Node.js 內建測試工具（`node:test`）驗證核心邏輯正確性。
 - **Docker / Kubernetes 多 Pod 水平擴充與同步**：將策略 Runner 容器化（Docker）並運行於 Kubernetes (K8s) 環境，採「單一 Pod 運行多策略、Pod 可無限水平擴展」設計；解決多 Pod／多程序間的策略狀態同步問題，即時追蹤策略運行歸屬，避免重複執行或漏跑。
 
-#### AI 交易助手與即時串流協作
+#### AI 交易助手與系統整合
 
-- **即時串流輸出與前端雙向互動**：實作 AI 助手的即時串流輸出（Streaming）與 Tool Calling 呼叫進度可視化，並透過結構化指令讓使用者以自然語言直接在圖表上套用技術指標與繪圖操作。
-- **Tool Calling 管理與人機協作 (HITL)**：設計並管理前後端 Tool Calling 流程，整合帳號狀態與即時行情查詢，針對下單等高風險操作實作對話式提問與 Human-in-the-Loop (HITL) 確認機制。
+- **AI 對話整合現有交易系統**：透過前後端 Tool Calling 將 AI 助手接軌至既有交易平台，支援查詢帳號狀態、即時行情與下單流程，並以結構化指令讓使用者用自然語言直接控制圖表指標與繪圖操作。
+- **即時串流與互動體驗優化**：實作 LLM 即時串流輸出（Streaming）與 Tool Calling 執行進度可視化，降低等待感並讓 AI 與交易畫面的雙向互動更直覺流暢。
 
 `TypeScript` `React` `Node.js` `Docker` `Kubernetes` `Nx` `pnpm` `Canvas` `WebSocket` `LLM` `LangGraph` `Vitest` `Flutter`
 
@@ -105,7 +105,7 @@ _2019/2 – 2020/3（1年2個月）_
 
 - GitHub: [github.com/strongball/travel-web](https://github.com/strongball/travel-web)
 - Live Demo: [strongball.github.io/travel-web/?demo=1](https://strongball.github.io/travel-web/?demo=1)
-- **瀏覽器端 LangGraph 狀態機與 HITL**：於前端運行 LangGraph 工作流並以 Supabase Postgres 持久化對話狀態；針對行程與待辦異動實作 Human-in-the-Loop (HITL) 中斷確認流程，確保資料變更可控。
+- **瀏覽器端 LangGraph 工作流**：於前端運行 LangGraph 狀態機並以 Supabase Postgres 持久化對話狀態，將 AI 對話直接整合至行程與待辦操作，提升規劃效率與互動體驗。
 - **AI 收據掃描記帳**：整合 Gemini API 解析多語系收據，自動萃取出消費品項與金額並即時核對，簡化記帳流程。
 - **後端 API 代理與權限隔離**：透過 JWT 驗證的 Supabase Edge Functions 代理外部 AI 請求（金鑰僅保留於伺服端），搭配 Postgres RLS 落實資料隔離，並整合 Google Maps API 規劃每日動線。
 
