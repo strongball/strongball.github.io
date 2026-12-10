@@ -1,6 +1,6 @@
 ---
-name: Howie Wang
-englishName: Howie Wang
+name: Hao-Yi Wang
+englishName: Hao-Yi Wang
 title: Senior Frontend / Full-Stack Engineer
 experienceYears: 7+ Years Experience
 contacts:
@@ -18,7 +18,7 @@ contacts:
     type: website
 ---
 
-# Howie Wang
+# Hao-Yi Wang
 
 Senior software engineer with 7+ years of experience specializing in financial trading platforms, cross-system shared UI libraries, and composable business modules. Deep expertise in React, TypeScript, high-load Canvas chart refactoring, and real-time WebSocket data pipelines. Experienced in building Node.js strategy backtesting and live execution runners containerized with Docker on Kubernetes, as well as LLM streaming and Tool Calling integration, Flutter cross-platform apps, and Next.js full-stack development.
 

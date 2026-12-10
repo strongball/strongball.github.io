@@ -1,6 +1,6 @@
 ---
 name: 王豪逸
-englishName: Howie Wang
+englishName: Hao-Yi Wang
 title: Senior Frontend / Full-Stack Engineer
 experienceYears: 7 年以上工作經歷
 contacts:
@@ -18,7 +18,7 @@ contacts:
     type: website
 ---
 
-# 王豪逸 Howie Wang
+# 王豪逸 Hao-Yi Wang
 
 擁有 7 年以上軟體開發經驗，深耕金融交易平台架構、跨系統共用元件與可組合式業務模組設計，並擅長 React、TypeScript、高負載 Canvas 圖表重構與 WebSocket 即時數據處理。同時負責 Node.js 策略回測與實盤執行引擎，將策略 Runner 容器化（Docker）並運行於 Kubernetes 環境以支援多策略並行執行，亦具備 LLM 即時串流（Streaming）與 Tool Calling 對話式應用整合、Flutter 跨平台與 Next.js 全端開發經驗。
 

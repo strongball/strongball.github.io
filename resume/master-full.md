@@ -1,4 +1,4 @@
-# 王豪逸 Howie Wang — 詳細履歷原始資料（Master Source）
+# 王豪逸 Hao-Yi Wang — 詳細履歷原始資料（Master Source）
 
 > 此檔案為履歷的**完整原始資料來源（Master Source）**，保留所有經歷細節與歷史紀錄，供後續依不同職缺需求精簡萃取至 [`resume.md`](./resume.md) 使用。
 

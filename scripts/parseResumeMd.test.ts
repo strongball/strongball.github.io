@@ -14,7 +14,7 @@ test('parses and validates active resume/resume.md', async () => {
   const data = parseAndValidateResumeMarkdown(raw);
 
   assert.equal(data.profile.name, '王豪逸');
-  assert.equal(data.profile.englishName, 'Howie Wang');
+  assert.equal(data.profile.englishName, 'Hao-Yi Wang');
   assert.ok(data.profile.contacts.length >= 3);
   assert.ok(data.experience.length >= 3);
   assert.ok(data.skills.length >= 4);
@@ -26,7 +26,7 @@ test('parses and validates active resume/resume.en.md', async () => {
   const raw = await fs.readFile(resumeEnMdPath, 'utf8');
   const data = parseAndValidateResumeMarkdown(raw);
 
-  assert.equal(data.profile.name, 'Howie Wang');
+  assert.equal(data.profile.name, 'Hao-Yi Wang');
   assert.ok(data.profile.contacts.length >= 3);
   assert.ok(data.experience.length >= 3);
   assert.ok(data.skills.length >= 4);
