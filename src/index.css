@@ -11,6 +11,61 @@ html {
   scroll-behavior: smooth;
 }
 
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes signal-draw {
+  from {
+    stroke-dashoffset: 820;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes subtle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-signal-draw {
+  stroke-dasharray: 820;
+  stroke-dashoffset: 820;
+  animation: signal-draw 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.animate-subtle-float {
+  animation: subtle-float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-enter,
+  .animate-signal-draw,
+  .animate-subtle-float {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
 @page {
   size: A4;
   margin: 10mm 12mm;

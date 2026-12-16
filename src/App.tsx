@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { BackgroundMotif } from './components/BackgroundMotif.tsx';
 import { EducationSection } from './components/EducationSection.tsx';
 import { ExperienceSection } from './components/ExperienceSection.tsx';
 import { HeroSection } from './components/HeroSection.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { PdfPreviewPage } from './components/PdfPreviewPage.tsx';
 import { ProjectsSection } from './components/ProjectsSection.tsx';
+import { Reveal } from './components/Reveal.tsx';
 import { SkillsSection } from './components/SkillsSection.tsx';
 import { parseLocale, uiCopy } from './data/i18n.ts';
 import type { Locale } from './data/i18n.ts';
@@ -111,11 +113,8 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-zinc-50 text-zinc-900 transition-colors dark:bg-zinc-950 dark:text-zinc-100 print:min-h-0 print:bg-white print:text-zinc-900">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[420px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(99,102,241,0.14),transparent)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(99,102,241,0.22),transparent)] print:hidden"
-      />
+    <div className="relative min-h-screen overflow-x-hidden bg-zinc-100 text-zinc-900 transition-colors dark:bg-zinc-950 dark:text-zinc-100 print:min-h-0 print:bg-white print:text-zinc-900">
+      <BackgroundMotif />
       <Navbar
         name={resumeData.profile.englishName || resumeData.profile.name}
         isDark={isDark}
@@ -131,15 +130,23 @@ export default function App() {
           copy={copy.hero}
           onOpenPdfPreview={handleOpenPdfPreview}
         />
-        <ExperienceSection items={resumeData.experience} title={copy.sections.experience} />
-        <SkillsSection
-          groups={resumeData.skills}
-          languages={resumeData.languages}
-          title={copy.sections.skills}
-          languagesLabel={copy.sections.languagesLabel}
-        />
-        <ProjectsSection items={resumeData.projects} title={copy.sections.projects} />
-        <EducationSection items={resumeData.education} title={copy.sections.education} />
+        <Reveal>
+          <ExperienceSection items={resumeData.experience} title={copy.sections.experience} />
+        </Reveal>
+        <Reveal delayMs={60}>
+          <SkillsSection
+            groups={resumeData.skills}
+            languages={resumeData.languages}
+            title={copy.sections.skills}
+            languagesLabel={copy.sections.languagesLabel}
+          />
+        </Reveal>
+        <Reveal delayMs={60}>
+          <ProjectsSection items={resumeData.projects} title={copy.sections.projects} />
+        </Reveal>
+        <Reveal delayMs={60}>
+          <EducationSection items={resumeData.education} title={copy.sections.education} />
+        </Reveal>
       </main>
 
       <footer className="relative z-10 border-t border-zinc-200 py-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-500 print:hidden">

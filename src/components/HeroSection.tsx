@@ -66,10 +66,13 @@ export function HeroSection({ profile, copy, onOpenPdfPreview }: HeroSectionProp
     <section id="top" className="pb-12 pt-10 sm:pt-14">
       <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-5 lg:col-span-7">
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="animate-hero-enter flex flex-wrap items-center gap-2.5">
             {profile.experienceYears ? (
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                <span className="relative flex h-2 w-2 items-center justify-center">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                </span>
                 <Briefcase className="h-3 w-3" />
                 <span>{profile.experienceYears}</span>
               </span>
@@ -82,8 +85,8 @@ export function HeroSection({ profile, copy, onOpenPdfPreview }: HeroSectionProp
             ) : null}
           </div>
 
-          <div>
-            <h1 className="bg-gradient-to-r from-zinc-950 via-zinc-800 to-zinc-600 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl dark:from-white dark:via-zinc-200 dark:to-zinc-400">
+          <div className="animate-hero-enter" style={{ animationDelay: '80ms' }}>
+            <h1 className="text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50">
               {profile.name}
               {profile.englishName && profile.englishName !== profile.name ? (
                 <span className="ml-3 text-2xl font-normal text-zinc-500 sm:text-3xl dark:text-zinc-400">
@@ -96,19 +99,25 @@ export function HeroSection({ profile, copy, onOpenPdfPreview }: HeroSectionProp
             </p>
           </div>
 
-          <p className="text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-300">
+          <p
+            className="animate-hero-enter text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-300"
+            style={{ animationDelay: '150ms' }}
+          >
             {profile.summary}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div
+            className="animate-hero-enter flex flex-wrap items-center gap-2.5 pt-1"
+            style={{ animationDelay: '220ms' }}
+          >
             <button
               type="button"
               onClick={onOpenPdfPreview}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
             >
               <FileText className="h-3.5 w-3.5" />
               <span>{copy.viewPdf}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
 
             {profile.contacts.map((contact) => (
@@ -117,7 +126,7 @@ export function HeroSection({ profile, copy, onOpenPdfPreview }: HeroSectionProp
                 href={contact.href}
                 target={contact.type === 'email' ? undefined : '_blank'}
                 rel={contact.type === 'email' ? undefined : 'noopener noreferrer'}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white/80 px-3 py-2 text-xs font-medium text-zinc-700 backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-zinc-300 hover:bg-white hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/90 bg-white px-3 py-2 text-xs font-medium text-zinc-700 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:text-zinc-950 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-white"
               >
                 <ContactIcon type={contact.type} />
                 <span>{contact.value}</span>
@@ -127,15 +136,16 @@ export function HeroSection({ profile, copy, onOpenPdfPreview }: HeroSectionProp
         </div>
 
         <div className="grid grid-cols-2 gap-3 lg:col-span-5">
-          {highlights.map((item) => {
+          {highlights.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.label}
-                className="group rounded-2xl border border-zinc-200/80 bg-white/80 p-4 shadow-xs backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900/70 dark:hover:border-zinc-700"
+                style={{ animationDelay: `${120 + idx * 70}ms` }}
+                className="animate-hero-enter group rounded-2xl border border-zinc-200/90 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300/80 hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900/75 dark:hover:border-indigo-500/40"
               >
                 <div
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg ${item.accent}`}
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${item.accent}`}
                 >
                   <Icon className="h-4 w-4" />
                 </div>

@@ -25,7 +25,7 @@ export function ProjectsSection({ items, title }: ProjectsSectionProps) {
         {items.map((project) => (
           <article
             key={project.name}
-            className="break-inside-avoid flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700 print:rounded-lg print:border-zinc-300 print:bg-white print:p-3"
+            className="group break-inside-avoid flex flex-col justify-between rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900/75 dark:hover:border-zinc-700 print:rounded-lg print:border-zinc-300 print:bg-white print:p-3 print:shadow-none"
           >
             <div>
               <div className="flex items-start justify-between gap-2">
@@ -98,7 +98,7 @@ export function ProjectsSection({ items, title }: ProjectsSectionProps) {
                   className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 print:text-zinc-600"
                 >
                   <span className="truncate">{project.repoUrl.replace('https://', '')}</span>
-                  <ArrowUpRight className="h-3 w-3 shrink-0 print:hidden" />
+                  <ArrowUpRight className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 print:hidden" />
                 </a>
               ) : null}
             </div>
