@@ -71,14 +71,14 @@ export function ExperienceSection({ items, title }: ExperienceSectionProps) {
     <section className="py-10">
       <SectionHeading id="experience" label="01" title={title} />
 
-      <div className="relative space-y-6 before:absolute before:bottom-4 before:left-[7px] before:top-4 before:w-px before:bg-zinc-200 dark:before:bg-zinc-800">
+      <div className="relative space-y-6 before:hidden before:absolute before:bottom-4 before:left-[7px] before:top-4 before:w-px before:bg-zinc-200 sm:before:block dark:before:bg-zinc-800">
         {items.map((item, idx) => {
           const isCurrent = idx === 0;
           return (
-            <article key={`${item.company}-${item.period}`} className="relative pl-7">
+            <article key={`${item.company}-${item.period}`} className="relative sm:pl-7">
               <Reveal delayMs={idx * 70}>
                 <span
-                  className={`absolute left-0 top-6 h-3.5 w-3.5 rounded-full border-2 ${
+                  className={`absolute left-0 top-6 hidden h-3.5 w-3.5 rounded-full border-2 sm:block ${
                     isCurrent
                       ? 'border-indigo-500 bg-indigo-500/20 shadow-[0_0_0_4px_rgba(99,102,241,0.12)] dark:border-indigo-400 dark:bg-indigo-400/20'
                       : 'border-zinc-400 bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-950'
@@ -129,7 +129,7 @@ export function ExperienceSection({ items, title }: ExperienceSectionProps) {
                         key={group.title ?? `group-${groupIdx}`}
                         className={
                           group.title && item.groups.length > 1
-                            ? 'rounded-xl border border-zinc-200/75 bg-zinc-50/90 p-4 transition-colors hover:border-zinc-300/80 dark:border-zinc-800/70 dark:bg-zinc-950/40 dark:hover:border-zinc-700/80'
+                            ? 'border-t border-zinc-100 pt-4 first:border-t-0 first:pt-0 md:rounded-xl md:border md:border-zinc-200/75 md:bg-zinc-50/90 md:p-4 md:first:border md:first:pt-4 md:transition-colors md:hover:border-zinc-300/80 dark:border-zinc-800/70 md:dark:border-zinc-800/70 md:dark:bg-zinc-950/40 md:dark:hover:border-zinc-700/80'
                             : ''
                         }
                       >
